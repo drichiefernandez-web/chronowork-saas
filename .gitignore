@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Logs and databases
+*.log
+agent/data/
+tests/temp_local_store/
+
+# OS files
+.DS_Store
+Thumbs.db
