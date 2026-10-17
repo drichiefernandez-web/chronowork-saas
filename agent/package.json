@@ -1,0 +1,13 @@
+{
+  "name": "chronowork-agent",
+  "version": "1.0.0",
+  "description": "ChronoWork lightweight workstation agent for productivity and remote overtime verification",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "test-verify": "node test-verify.js"
+  },
+  "keywords": ["time-tracking", "teletrabajo", "productivity", "overtime-validation"],
+  "author": "ChronoWork",
+  "license": "MIT"
+}

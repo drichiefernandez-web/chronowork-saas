@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChronoWork - Dashboard de Asistencia y Teletrabajo</title>
+  <meta name="description" content="Dashboard limpio, intuitivo y moderno para liquidación de biométricos y control de teletrabajo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-canvas">
+  <div class="dashboard-shell">
+    
+    <!-- Left Sidebar (Dabang Style: Rounded, Clean White, Vibrant Active Pill) -->
+    <aside class="sidebar" aria-label="Menú Principal">
+      <div class="brand">
+        <div class="brand-logo-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <span class="brand-name">ChronoWork</span>
+      </div>
+
+      <nav class="nav-list" role="tablist">
+        <button class="nav-link active" data-view="dashboard" id="nav-dashboard" role="tab" aria-selected="true">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </span>
+          <span class="nav-text">Dashboard</span>
+        </button>
+
+        <button class="nav-link" data-view="import" id="nav-import" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          </span>
+          <span class="nav-text">Biométricos</span>
+          <span class="nav-badge">Excel</span>
+        </button>
+
+        <button class="nav-link" data-view="liquidation" id="nav-liquidation" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </span>
+          <span class="nav-text">Liquidación</span>
+        </button>
+
+        <button class="nav-link" data-view="telework" id="nav-telework" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </span>
+          <span class="nav-text">Teletrabajo</span>
+          <span class="nav-badge live">En Vivo</span>
+        </button>
+
+        <button class="nav-link" data-view="approvals" id="nav-approvals" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </span>
+          <span class="nav-text">Aprobaciones</span>
+          <span class="nav-badge alert" id="badge-pending-ot">3</span>
+        </button>
+
+        <button class="nav-link" data-view="settings" id="nav-settings" role="tab" aria-selected="false">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </span>
+          <span class="nav-text">Ajustes</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Card: Plan Pro -->
+      <div class="sidebar-promo-card">
+        <div class="promo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </div>
+        <h4>ChronoWork Pro</h4>
+        <p>Sincronización automática con Siigo y nómina electrónica</p>
+        <button class="btn-promo" onclick="switchView('settings')">Configurar</button>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+      
+      <!-- Top Frontal Bar: Search & Right-Hand Actions Header (Exact image replica) -->
+      <header class="frontal-header">
+        <div class="header-title-box">
+          <h1 id="header-page-title">Dashboard</h1>
+        </div>
+
+        <div class="header-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="global-search" placeholder="Search here..." aria-label="Buscar empleado">
+        </div>
+
+        <!-- Frontal Right Menu (Language, Notifications, Profile Dropdown) -->
+        <div class="frontal-right-menu">
+          <!-- Country/Language Pill -->
+          <div class="menu-pill country-pill" title="País y Configuración Legal">
+            <span class="flag-icon">🇨🇴</span>
+            <span class="country-text">Col (COP)</span>
+            <svg class="chevron-mini" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+
+          <!-- Notification Bell with Alert Dot -->
+          <button class="icon-notification-btn" aria-label="Notificaciones" onclick="switchView('approvals')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notification-dot"></span>
+          </button>
+
+          <!-- User Profile Dropdown Box -->
+          <div class="user-profile-widget" id="user-profile-btn">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" alt="Valeria Gómez" class="avatar-img">
+            <div class="user-name-role">
+              <span class="user-name">Valeria G.</span>
+              <span class="user-role">Admin RRHH</span>
+            </div>
+            <svg class="chevron-mini" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+
+          <!-- Quick Action CTA -->
+          <button class="btn btn-action-blue" id="btn-quick-import" title="Subir nuevo archivo de reloj biométrico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Subir Marcación</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View 1: Main Dashboard (Inspired by Dabang layout) -->
+      <section class="app-view active" id="view-dashboard">
+        
+        <!-- Top Row: Today's Summary (4 Pastel Cards) + Visitor Insights Curved Chart -->
+        <div class="dashboard-top-row">
+          
+          <!-- Summary Card (Left: 4 Pastel Mini Cards) -->
+          <div class="clean-card summary-card-wide">
+            <div class="card-header-clean">
+              <div>
+                <h3>Resumen de Asistencia</h3>
+                <p>Consolidado quincenal de novedades laborales</p>
+              </div>
+              <button class="btn-clean-outline" id="btn-export-quick">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Export
+              </button>
+            </div>
+
+            <!-- 4 Pastel Colored Cards -->
+            <div class="pastel-grid">
+              <!-- Pastel 1: Pink (Total Horas Extras) -->
+              <div class="pastel-card pastel-pink">
+                <div class="pastel-icon-circle pink">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="pastel-value" id="dash-hero-ot">184.5h</div>
+                <div class="pastel-label">Horas Extras Totales</div>
+                <div class="pastel-subtext">+12% vs periodo anterior</div>
+              </div>
+
+              <!-- Pastel 2: Warm Yellow (Costo Nómina) -->
+              <div class="pastel-card pastel-yellow">
+                <div class="pastel-icon-circle yellow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <div class="pastel-value">$894k</div>
+                <div class="pastel-label">Costo Horas Extras</div>
+                <div class="pastel-subtext">Calculado en pesos COP</div>
+              </div>
+
+              <!-- Pastel 3: Mint Green (Trust Teletrabajo) -->
+              <div class="pastel-card pastel-green">
+                <div class="pastel-icon-circle green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line></svg>
+                </div>
+                <div class="pastel-value">88.4%</div>
+                <div class="pastel-label">Trust Teletrabajo</div>
+                <div class="pastel-subtext">24 Laptops activas</div>
+              </div>
+
+              <!-- Pastel 4: Soft Purple (Alertas) -->
+              <div class="pastel-card pastel-purple">
+                <div class="pastel-icon-circle purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+                </div>
+                <div class="pastel-value">3</div>
+                <div class="pastel-label">Novedades Pendientes</div>
+                <div class="pastel-subtext">Requieren autorización</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Smooth Curved Multi-Line Trend Chart (Like Visitor Insights) -->
+          <div class="clean-card insights-card">
+            <div class="card-header-clean">
+              <div>
+                <h3>Tendencia Quincenal</h3>
+                <p>Comportamiento diario de horas laboradas</p>
+              </div>
+            </div>
+
+            <!-- Smooth Bézier Curves SVG -->
+            <div class="insights-chart-wrap">
+              <svg class="curved-chart-svg" viewBox="0 0 460 170" role="img" aria-label="Curvas de tendencia de horas ordinarias y extras">
+                <!-- Grid Lines -->
+                <line x1="30" y1="30" x2="440" y2="30" stroke="#f1f5f9" stroke-width="1"/>
+                <line x1="30" y1="70" x2="440" y2="70" stroke="#f1f5f9" stroke-width="1"/>
+                <line x1="30" y1="110" x2="440" y2="110" stroke="#f1f5f9" stroke-width="1"/>
+                <line x1="30" y1="150" x2="440" y2="150" stroke="#f1f5f9" stroke-width="1"/>
+
+                <!-- Curve 1: Horas Ordinarias (Green Curve) -->
+                <path d="M 40 100 C 100 130, 160 50, 220 70 C 280 90, 340 140, 420 110" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Curve 2: Extras Diurnas (Magenta/Pink Curve) -->
+                <path d="M 40 70 C 110 50, 170 120, 240 110 C 310 100, 360 40, 420 85" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Curve 3: Extras Nocturnas (Purple Curve) -->
+                <path d="M 40 85 C 100 65, 170 115, 240 90 C 300 70, 360 45, 420 100" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- Indicator Point on Peak -->
+                <circle cx="370" cy="42" r="5" fill="#f43f5e"/>
+                <line x1="370" y1="47" x2="370" y2="150" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+              </svg>
+              
+              <!-- Timeline Labels -->
+              <div class="chart-month-labels">
+                <span>1 Oct</span><span>3 Oct</span><span>6 Oct</span><span>9 Oct</span><span>12 Oct</span><span>15 Oct</span>
+              </div>
+
+              <!-- Legend -->
+              <div class="insights-legend">
+                <div class="leg-item"><span class="leg-dot green"></span><span>Horas Ordinarias</span></div>
+                <div class="leg-item"><span class="leg-dot pink"></span><span>Extras Diurnas (HED)</span></div>
+                <div class="leg-item"><span class="leg-dot purple"></span><span>Extras Nocturnas (HEN)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Row: 3 Clean Analytics Cards (Bars by Dept + Customer Satisfaction / Telework Trust + Reality vs Target) -->
+        <div class="dashboard-mid-row">
+          
+          <!-- Card 1: Dual Column Bars (Extras por Departamento) -->
+          <div class="clean-card">
+            <div class="card-header-clean">
+              <div>
+                <h3>Horas por Departamento</h3>
+                <p>Distribución de tiempo ordinario vs extra</p>
+              </div>
+            </div>
+            
+            <div class="bar-chart-container">
+              <svg class="columns-svg" viewBox="0 0 320 140" role="img" aria-label="Gráfico de columnas dobles por departamento">
+                <!-- Group 1: Logística -->
+                <rect x="25" y="40" width="12" height="85" rx="4" fill="#3b82f6"/>
+                <rect x="42" y="20" width="12" height="105" rx="4" fill="#10b981"/>
+                
+                <!-- Group 2: Operaciones -->
+                <rect x="95" y="50" width="12" height="75" rx="4" fill="#3b82f6"/>
+                <rect x="112" y="35" width="12" height="90" rx="4" fill="#10b981"/>
+
+                <!-- Group 3: Tecnología -->
+                <rect x="165" y="60" width="12" height="65" rx="4" fill="#3b82f6"/>
+                <rect x="182" y="45" width="12" height="80" rx="4" fill="#10b981"/>
+
+                <!-- Group 4: Administración -->
+                <rect x="235" y="80" width="12" height="45" rx="4" fill="#3b82f6"/>
+                <rect x="252" y="70" width="12" height="55" rx="4" fill="#10b981"/>
+
+                <line x1="10" y1="125" x2="310" y2="125" stroke="#f1f5f9" stroke-width="1"/>
+              </svg>
+              <div class="bar-dept-labels">
+                <span>Logística</span><span>Operaciones</span><span>Tecnología</span><span>Admin</span>
+              </div>
+              <div class="bar-legend-clean">
+                <span class="leg-item"><span class="leg-dot blue"></span> Ordinarias</span>
+                <span class="leg-item"><span class="leg-dot green"></span> Extras</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Satisfaction Wave (Confiabilidad Teletrabajo) -->
+          <div class="clean-card">
+            <div class="card-header-clean">
+              <div>
+                <h3>Confianza de Teletrabajo</h3>
+                <p>Actividad real medida en periféricos</p>
+              </div>
+            </div>
+            <div class="wave-chart-container">
+              <svg class="wave-svg" viewBox="0 0 300 110" role="img" aria-label="Curvas de actividad laboral de teletrabajo">
+                <!-- Shaded Wave -->
+                <path d="M 10 70 Q 70 30, 150 60 T 290 35 L 290 100 L 10 100 Z" fill="rgba(16, 185, 129, 0.08)"/>
+                <path d="M 10 70 Q 70 30, 150 60 T 290 35" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="290" cy="35" r="4" fill="#10b981"/>
+              </svg>
+              <div class="wave-stats-row">
+                <div>
+                  <small>Promedio Quincena</small>
+                  <strong>88.4% Activo</strong>
+                </div>
+                <div>
+                  <small>Tiempo en Apps Laborales</small>
+                  <strong style="color:#10b981;">92.1%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Target vs Reality (Cumplimiento de Presupuesto Horas Extras) -->
+          <div class="clean-card">
+            <div class="card-header-clean">
+              <div>
+                <h3>Presupuesto vs Realidad</h3>
+                <p>Horas extras proyectadas vs ejecutadas</p>
+              </div>
+            </div>
+            <div class="target-bars-container">
+              <div class="target-stat-summary">
+                <div class="target-item">
+                  <span class="target-dot-circle yellow"></span>
+                  <div>
+                    <span class="target-val">184.5 h</span>
+                    <small>Ejecutadas</small>
+                  </div>
+                </div>
+                <div class="target-item">
+                  <span class="target-dot-circle green"></span>
+                  <div>
+                    <span class="target-val">210.0 h</span>
+                    <small>Presupuestadas</small>
+                  </div>
+                </div>
+              </div>
+              <div class="target-progress-row">
+                <div class="target-track">
+                  <div class="target-bar yellow-bar" style="width: 87.8%;"></div>
+                </div>
+                <span class="target-pct">87.8% del tope</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Pre-Liquidation Table Summary (Clean, Spacious, White) -->
+        <div class="clean-card table-card-clean">
+          <div class="card-header-clean">
+            <div>
+              <h3>Resumen Rápido de Nómina & Horas</h3>
+              <p>Top colaboradores con novedades en la quincena</p>
+            </div>
+            <button class="btn btn-clean-outline" onclick="switchView('liquidation')">
+              Ver Matriz Completa &rarr;
+            </button>
+          </div>
+
+          <div class="clean-table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Colaborador</th>
+                  <th>Departamento</th>
+                  <th>Modalidad</th>
+                  <th>Horas Extras</th>
+                  <th>Recargo Nocturno</th>
+                  <th>Retardos</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="dash-summary-tbody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- View 2: Biometric Ingestion (Excel/CSV Parser) -->
+      <section class="app-view" id="view-import">
+        <div class="clean-card form-page-card">
+          <div class="page-card-header">
+            <h2>Importador de Archivos de Reloj Biométrico</h2>
+            <p>Sube el archivo Excel (.xlsx, .xls) o CSV exportado por ZKTeco BioTime, Anviz, Suprema o Hikvision.</p>
+          </div>
+
+          <div class="drop-zone-clean" id="drop-zone">
+            <div class="drop-icon-clean">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="12" y2="12"></line>
+                <line x1="15" y1="15" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3>Arrastra aquí tu archivo de marcaciones</h3>
+            <p>Compatible con formatos Excel (.xlsx, .xls), CSV o texto delimitado</p>
+            <div class="drop-actions">
+              <input type="file" id="biometric-file-input" accept=".xlsx,.xls,.csv,.txt" style="display:none;">
+              <button class="btn btn-clean-outline" onclick="document.getElementById('biometric-file-input').click()">
+                Seleccionar Archivo Local
+              </button>
+              <button class="btn btn-action-blue" id="btn-load-sample">
+                Cargar Demo ZKTeco BioTime (25 Marcaciones)
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview Container -->
+          <div class="import-preview-box" id="import-preview-box" style="display:none;">
+            <div class="preview-header-clean">
+              <div>
+                <h4 id="import-file-name">Lote_Marcaciones_ZKTeco_BioTime.xlsx</h4>
+                <span class="clean-tag-green" id="import-records-count">Marcaciones detectadas con éxito</span>
+              </div>
+              <button class="btn btn-action-blue" id="btn-run-liquidation">
+                Procesar y Liquidar Horas
+              </button>
+            </div>
+            <div class="clean-table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>PIN</th>
+                    <th>Cédula</th>
+                    <th>Colaborador</th>
+                    <th>Fecha y Hora</th>
+                    <th>Tipo</th>
+                    <th>Validación</th>
+                  </tr>
+                </thead>
+                <tbody id="raw-preview-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Liquidation Matrix -->
+      <section class="app-view" id="view-liquidation">
+        <div class="clean-card form-page-card">
+          <div class="page-card-header-flex">
+            <div>
+              <h2>Matriz de Pre-Liquidación de Turnos & Horas Extras</h2>
+              <p>Jornada estándar de 8h, ventana nocturna 21:00 a 06:00 y tolerancia de 10 min.</p>
+            </div>
+            <div class="table-tools-right">
+              <div class="pill-filter-group">
+                <button class="pill-item active" data-filter="all">Todos</button>
+                <button class="pill-item" data-filter="Presencial">Presenciales</button>
+                <button class="pill-item" data-filter="Remoto">Remotos</button>
+              </div>
+              <select id="filter-dept" class="clean-select">
+                <option value="all">Todos los Departamentos</option>
+                <option value="Operaciones">Operaciones</option>
+                <option value="Tecnología">Tecnología & TI</option>
+                <option value="Administración">Administración</option>
+                <option value="Logística">Logística & Bodega</option>
+              </select>
+              <button class="btn btn-action-blue" id="btn-export-excel-full">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Exportar CSV Siigo
+              </button>
+            </div>
+          </div>
+
+          <div class="clean-table-wrap">
+            <table class="clean-table" id="table-liquidation">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Colaborador <span class="sort-icon">&updownarrow;</span></th>
+                  <th>Modalidad</th>
+                  <th>Turno</th>
+                  <th class="sortable" data-sort="regular">Horas Ord. <span class="sort-icon">&updownarrow;</span></th>
+                  <th class="sortable" data-sort="hed">HED (1.25x) <span class="sort-icon">&updownarrow;</span></th>
+                  <th class="sortable" data-sort="hen">HEN (1.75x) <span class="sort-icon">&updownarrow;</span></th>
+                  <th class="sortable" data-sort="rn">Recargo Noct. <span class="sort-icon">&updownarrow;</span></th>
+                  <th class="sortable" data-sort="tardiness">Retardos <span class="sort-icon">&updownarrow;</span></th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="liquidation-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Clean Table Footnote -->
+          <div class="clean-table-footer">
+            <div>Total Empleados: <strong id="sum-emp-count">5</strong></div>
+            <div>Total Horas Ordinarias: <strong id="sum-regular-hours">396.0 h</strong></div>
+            <div>Horas Extras Diurnas: <strong id="sum-hed-hours" style="color:#d97706;">47.0 h</strong></div>
+            <div>Horas Extras Nocturnas: <strong id="sum-hen-hours" style="color:#7c3aed;">12.0 h</strong></div>
+            <div>Costo Proyectado: <strong id="sum-total-cost" style="color:#059669;">$ 894,500 COP</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Live Telework Monitor -->
+      <section class="app-view" id="view-telework">
+        <div class="clean-card form-page-card">
+          <div class="page-card-header">
+            <h2>Monitor de Teletrabajo y Estaciones Remotas</h2>
+            <p>Supervisión objetiva de actividad en laptops corporativas sin keylogging ni capturas de pantalla.</p>
+          </div>
+
+          <div class="clean-devices-grid" id="telework-cards-grid">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- View 5: Overtime Approvals -->
+      <section class="app-view" id="view-approvals">
+        <div class="clean-card form-page-card">
+          <div class="page-card-header">
+            <h2>Centro de Auditoría & Aprobación de Horas Extras</h2>
+            <p>Contrasta las horas solicitadas contra la marcación biométrica o la telemetría del agente.</p>
+          </div>
+
+          <div class="clean-table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Colaborador</th>
+                  <th>Modalidad</th>
+                  <th>Horas Reclamadas</th>
+                  <th>Evidencia de Respaldo</th>
+                  <th>Trust Score</th>
+                  <th>Dictamen</th>
+                  <th>Resolución</th>
+                </tr>
+              </thead>
+              <tbody id="approvals-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 6: Settings -->
+      <section class="app-view" id="view-settings">
+        <div class="clean-card form-page-card">
+          <div class="page-card-header">
+            <h2>Configuración Laboral y Reglas de Turno</h2>
+            <p>Parámetros legales aplicados en el cálculo automático de recargos nocturnos y tolerancias.</p>
+          </div>
+
+          <div class="clean-settings-grid">
+            <div class="clean-setting-box">
+              <h4>Ventana de Horario Nocturno</h4>
+              <p>Franja para liquidar Recargos Nocturnos (0.35x) y Extras Nocturnas (1.75x).</p>
+              <div class="clean-form-row">
+                <div class="clean-form-field">
+                  <label for="cfg-night-start">Inicio Franja</label>
+                  <input type="time" class="clean-input" value="21:00" id="cfg-night-start">
+                </div>
+                <div class="clean-form-field">
+                  <label for="cfg-night-end">Fin Franja</label>
+                  <input type="time" class="clean-input" value="06:00" id="cfg-night-end">
+                </div>
+              </div>
+            </div>
+
+            <div class="clean-setting-box">
+              <h4>Tolerancias y Almuerzo</h4>
+              <p>Minutos de gracia a la entrada y descuento de tiempos de comida.</p>
+              <div class="clean-form-row">
+                <div class="clean-form-field">
+                  <label for="cfg-grace-entry">Tolerancia Entrada (min)</label>
+                  <input type="number" class="clean-input" value="10" id="cfg-grace-entry">
+                </div>
+                <div class="clean-form-field">
+                  <label for="cfg-lunch-duration">Deducción Almuerzo</label>
+                  <select class="clean-input" id="cfg-lunch-duration">
+                    <option value="60">60 Minutos (1 Hora)</option>
+                    <option value="45">45 Minutos</option>
+                    <option value="30">30 Minutos</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="clean-setting-box">
+              <h4>Parámetros Agente de Teletrabajo</h4>
+              <p>Detección de inactividad de periféricos (*idle*) y score mínimo de aprobación.</p>
+              <div class="clean-form-row">
+                <div class="clean-form-field">
+                  <label for="cfg-idle-threshold">Umbral de Inactividad</label>
+                  <select class="clean-input" id="cfg-idle-threshold">
+                    <option value="300">5 minutos sin teclado/mouse</option>
+                    <option value="600">10 minutos</option>
+                  </select>
+                </div>
+                <div class="clean-form-field">
+                  <label for="cfg-auto-approve-score">Trust Score Mínimo (%)</label>
+                  <input type="number" class="clean-input" value="80" id="cfg-auto-approve-score">
+                </div>
+              </div>
+            </div>
+
+            <div class="clean-setting-box">
+              <h4>Integración de Nómina</h4>
+              <p>Formato de exportación contable predeterminado.</p>
+              <div class="clean-form-field">
+                <label for="cfg-payroll-system">Software Destino</label>
+                <select class="clean-input" id="cfg-payroll-system">
+                  <option value="siigo">Siigo Nube (.CSV)</option>
+                  <option value="novasoft">Novasoft Enterprise</option>
+                  <option value="sap">SAP SuccessFactors</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-action-blue" id="btn-save-settings">
+              Guardar y Recalcular Matriz
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Telework Forensic Audit / Punch Detail -->
+  <div class="clean-modal-backdrop" id="modal-audit" style="display:none;" role="dialog" aria-modal="true">
+    <div class="clean-modal-window">
+      <div class="clean-modal-header">
+        <h3 id="modal-employee-title">Detalle de Auditoría</h3>
+        <button class="clean-modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="clean-modal-body" id="modal-employee-body"></div>
+      <div class="clean-modal-footer">
+        <button class="btn btn-clean-outline" onclick="closeModal()">Cerrar</button>
+        <button class="btn btn-action-blue" onclick="confirmAuditAction()">Confirmar Dictamen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
