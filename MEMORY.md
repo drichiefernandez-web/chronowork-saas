@@ -10,6 +10,9 @@ Memoria viva del proyecto entre sesiones (máximo ~50 líneas).
 - Dashboard web interactivo (`web/`) funcional con importador de Excel, matriz de liquidación y monitor de teletrabajo.
 - Prototipo del agente de teletrabajo (`agent/`) con algoritmo de validación de Trust Score verificado.
 
+- Documento ejecutivo de sustentación para socios generado en docs/PROYECTO_SUSTENTACION_SOCIOS.md.
+- Repositorio remoto creado y sincronizado en GitHub: https://github.com/drichiefernandez-web/chronowork-saas (todas las specs, motores, web app y docs subidos en rama main).
+
 ## Decisiones (y por qué)
 - **Vanilla Web (HTML/CSS/JS)**: Permite carga instantánea sin proceso de build (`npm run build`) ni roturas de empaquetadores.
 - **Spec-Anchored (SDD)**: Las especificaciones se mantienen vivas en `specs/` guiando cada iteración y cambio.
@@ -21,5 +24,6 @@ Memoria viva del proyecto entre sesiones (máximo ~50 líneas).
 - No procesar marcaciones biométricas sin tolerancia (debounce de 3-5 min para evitar doble marcación accidental).
 
 ## Próximos pasos
-- [ ] Ejecutar spec `specs/001-biometric-attendance/` para formalizar pruebas unitarias del motor de horas.
-- [ ] Ejecutar spec `specs/002-telework-monitoring/` para la validación automática de solicitudes remotas.
+- [x] Documento de sustentación para socios e inversionistas finalizado.
+- [x] Repositorio en GitHub generado y desplegado con historial de commits.
+- [ ] Fase 2: Configurar cliente ligero en Tauri v2 / Rust e integraciones webhook para Siigo Nube.
