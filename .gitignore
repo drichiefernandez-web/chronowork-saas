@@ -16,3 +16,6 @@ tests/temp_local_store/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel/
