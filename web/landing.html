@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChronoWork - Software B2B de Liquidación de Horas Extras y Auditoría de Teletrabajo</title>
+  <meta name="description" content="ChronoWork unifica relojes biométricos de huella física con un agente inteligente de teletrabajo. Liquida horas extras legales con cálculo exacto y auditoría ética sin invasión de privacidad.">
+  <meta name="keywords" content="liquidación horas extras, biométrico ZKTeco, control de asistencia, teletrabajo productivo, Siigo nómina, recargo nocturno, trust score teletrabajo">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>">
+
+  <!-- Typography: Poppins + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand-wrapper">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <span class="brand-text">ChronoWork</span>
+        <span class="brand-badge">SaaS B2B</span>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#control-operacional" class="nav-link">Control Operacional</a></li>
+          <li><a href="#teletrabajo-etico" class="nav-link">Teletrabajo Ético</a></li>
+          <li><a href="#calculadora-roi" class="nav-link">Calculadora ROI</a></li>
+          <li><a href="#modulos-tour" class="nav-link">Módulos</a></li>
+          <li><a href="#precios" class="nav-link">Precios</a></li>
+          <li><a href="#faq" class="nav-link">Preguntas Frecuentes</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="app.html" class="btn-secondary" title="Explora la aplicación funcional">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          Probar Demo en Vivo
+        </a>
+        <button class="btn-primary btn-open-demo-modal" data-slot="Lunes 10:00 AM">
+          Agendar Demostración
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#control-operacional" class="mobile-nav-link">Control Operacional</a>
+    <a href="#teletrabajo-etico" class="mobile-nav-link">Teletrabajo Ético</a>
+    <a href="#calculadora-roi" class="mobile-nav-link">Calculadora ROI</a>
+    <a href="#modulos-tour" class="mobile-nav-link">Módulos</a>
+    <a href="#precios" class="mobile-nav-link">Precios</a>
+    <a href="#faq" class="mobile-nav-link">Preguntas Frecuentes</a>
+    <a href="app.html" class="btn-secondary" style="justify-content:center; width:100%; margin-top:8px;">
+      Probar Demo en Vivo
+    </a>
+    <button class="btn-primary btn-open-demo-modal" style="width:100%;">
+      Agendar Demostración
+    </button>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (Asymmetric Split) -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left: Sales Pitch -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <svg class="hero-eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Biometría Física + Teletrabajo + Liquidación Legal
+          </div>
+
+          <h1 class="hero-title">
+            Elimina la fuga en horas extras y liquida tu nómina biométrica <span class="highlight-gradient">en minutos</span>
+          </h1>
+
+          <p class="hero-description">
+            ChronoWork es la primera plataforma SaaS en Latinoamérica que unifica relojes de huella físicos con auditoría ética de teletrabajo. Convierte caóticos archivos Excel en pre-liquidaciones de horas extras con cálculo exacto, sin spyware y con total blindaje legal.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn-primary btn-open-demo-modal" style="padding:14px 28px; font-size:1rem;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Agendar Demostración 1 a 1
+            </button>
+            <a href="app.html" class="btn-secondary" style="padding:13px 24px; font-size:0.95rem;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Explorar Demo Interactiva
+            </a>
+          </div>
+
+          <div class="hero-guarantee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Sesión personalizada de 30 min • Diagnóstico en vivo de tu reloj • Sin tarjeta de crédito</span>
+          </div>
+
+          <!-- Key Metrics Strip -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">85%</span>
+              <span class="metric-label">Menos tiempo en cierre de quincena</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">35%</span>
+              <span class="metric-label">Ahorro en sobrecostos de horas extras</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Blindaje ante inspecciones laborales</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Live Product Preview Card -->
+        <div class="hero-preview">
+          <div class="preview-card">
+            <div class="preview-card-header">
+              <div class="preview-live-indicator">
+                <span class="live-dot"></span>
+                <span>Motor de Auditoría en Vivo</span>
+              </div>
+              <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Regla Legal CST Art. 159-168</span>
+            </div>
+
+            <div class="preview-card-body">
+              <!-- Employee Audit Simulation Card -->
+              <div class="audit-employee-box">
+                <div class="emp-header">
+                  <div class="emp-info">
+                    <div class="emp-avatar">CM</div>
+                    <div class="emp-details">
+                      <h4>Carlos Mendoza</h4>
+                      <p>Operaciones &bull; Modalidad Remota</p>
+                    </div>
+                  </div>
+                  <span class="trust-badge-pill">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Trust Score 95%
+                  </span>
+                </div>
+
+                <div class="audit-metrics-grid">
+                  <div class="audit-stat-box">
+                    <span class="audit-stat-label">Turno Pactado</span>
+                    <span class="audit-stat-value">08:00 - 17:00</span>
+                  </div>
+                  <div class="audit-stat-box">
+                    <span class="audit-stat-label">Hora Salida Real</span>
+                    <span class="audit-stat-value" style="color:var(--primary);">19:58 (2h Extra)</span>
+                  </div>
+                  <div class="audit-stat-box">
+                    <span class="audit-stat-label">Actividad en Periféricos</span>
+                    <span class="audit-stat-value" style="color:#059669;">110m Activo (92%)</span>
+                  </div>
+                  <div class="audit-stat-box">
+                    <span class="audit-stat-label">App Principal</span>
+                    <span class="audit-stat-value">Excel &bull; Costos Q4</span>
+                  </div>
+                </div>
+
+                <div class="audit-verdict-banner">
+                  <div class="verdict-text">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 14 14"></polyline>
+                    </svg>
+                    <span>Veredicto: Aprobación Automática</span>
+                  </div>
+                  <span class="verdict-payout">8.0h Ord + 2.0h HED</span>
+                </div>
+              </div>
+
+              <!-- Integration Pill -->
+              <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-md); padding:12px; display:flex; align-items:center; justify-content:space-between; font-size:0.8rem;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4f46e5" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span style="font-weight:600; color:var(--text-title);">Exportación Lista para Siigo Nube</span>
+                </div>
+                <span style="color:#059669; font-weight:700;">Sin Reprocesos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HARDWARE & ERP INTEGRATION TICKER -->
+    <section class="ticker-section" aria-label="Compatibilidad tecnológica">
+      <div class="container">
+        <p class="ticker-heading">
+          Compatible con los relojes de huella y sistemas contables que ya usas hoy
+        </p>
+        <div class="ticker-logos">
+          <div class="logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            ZKTeco (ZKTime / BioTime)
+          </div>
+          <div class="logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Anviz & CrossChex
+          </div>
+          <div class="logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Hikvision & Dahua
+          </div>
+          <div class="logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Siigo Nube & Pyme
+          </div>
+          <div class="logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+            Novasoft Enterprise
+          </div>
+          <div class="logo-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            SAP ERP & Buk
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATIONAL DILEMMA: PAIN VS SOLUTION -->
+    <section class="dilemma-section" id="dilemma">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">La Realidad de la Nómina</span>
+          <h2 class="section-title">¿Cuánto dinero pierde tu empresa al cierre de cada mes?</h2>
+          <p class="section-subtitle">
+            El procesamiento manual de asistencia y la falta de visibilidad en teletrabajo crean un agujero financiero silencioso que impacta la rentabilidad operativa.
+          </p>
+        </div>
+
+        <div class="dilemma-grid">
+          <!-- Card: El Caos Tradicional -->
+          <div class="dilemma-card chaos">
+            <div class="dilemma-card-header">
+              <div class="dilemma-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="15" y1="9" x2="9" y2="15"></line>
+                  <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>El Caos Operacional Tradicional</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Sin ChronoWork</p>
+              </div>
+            </div>
+
+            <ul class="dilemma-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <span><strong>Días enteros limpiando Excels:</strong> Analistas de RRHH cruzando manualmente cédulas, horas de entrada y salidas con fórmulas propensas a errores.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <span><strong>Horas extras fantasma en teletrabajo:</strong> Cobros de horas nocturnas en laptops que permanecieron inactivas o reproduciendo series en casa.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <span><strong>Riesgo de sanciones y demandas:</strong> Cálculos erróneos de recargo nocturno (21:00 - 06:00) y violación a la ley de desconexión laboral.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <span><strong>Doble digitación en el software contable:</strong> Copiar número por número al ERP aumentando el margen de error y retrasando el pago al personal.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card: La Precisión ChronoWork -->
+          <div class="dilemma-card precision">
+            <div class="dilemma-card-header">
+              <div class="dilemma-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>La Solución Automatizada</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Con ChronoWork</p>
+              </div>
+            </div>
+
+            <ul class="dilemma-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Ingesta instantánea en 3 segundos:</strong> Arrastra el archivo de cualquier reloj biométrico y obtén la consolidación limpia sin fórmulas.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Auditoría forense con Trust Score:</strong> Medición no invasiva de actividad física en periféricos sin vulnerar la privacidad del empleado.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Motor legal infalible:</strong> Liquidación estricta de HED (1.25x), HEN (1.75x) y RN (0.35x) con tolerancia de 10 minutos configurable.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Exportación directa a Siigo y ERPs:</strong> Genera el archivo plano listo para importar a tu nómina electrónica en un solo clic.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRIPLE PILLAR BENEFITS: CONTROL, PRODUCTIVITY, ROI -->
+    <section class="pillars-section" id="control-operacional">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Beneficios Clave</span>
+          <h2 class="section-title">Diseñado para Operaciones, Talento Humano y Finanzas</h2>
+          <p class="section-subtitle">
+            Tres pilares fundamentales que convierten la fricción operativa en ventaja competitiva comprobada.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1: Control Operacional -->
+          <div class="pillar-card">
+            <span class="pillar-badge blue">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+              Pilar 01
+            </span>
+            <h3>Control Operacional Total</h3>
+            <p>
+              Centraliza en un solo tablero inteligente todas las sedes, plantas industriales y teletrabajadores sin cambiar tus relojes físicos.
+            </p>
+            <ul class="pillar-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Normalizador Multi-Marca:</strong> Reconoce de forma automática formatos de ZKTeco, Anviz, Hikvision y Dahua.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Filtro Anti-Doble Marcación:</strong> Algoritmo de debounce de 3 min que descarta pulsaciones involuntarias del empleado.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Detección de Marcas Huérfanas:</strong> Alertas preventivas para turnos sin entrada o sin salida antes del cierre quincenal.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Reglas de Tolerancia:</strong> Margen de gracia configurable (10 min) y descuento de almuerzos (30 a 60 min).</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2: Productividad Ética -->
+          <div class="pillar-card" id="teletrabajo-etico">
+            <span class="pillar-badge purple">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Pilar 02
+            </span>
+            <h3>Productividad y Teletrabajo Ético</h3>
+            <p>
+              Supervisa la actividad real en laptops remotas con base en telemetría objetiva, sin invadir la privacidad de tus colaboradores.
+            </p>
+            <ul class="pillar-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Cero Keylogging y Cero Capturas:</strong> Respeto absoluto a la privacidad, Habeas Data y Ley de Desconexión Laboral.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Actividad Real vs Idle Time:</strong> Mide presencia en teclado y ratón; tras 5 min de inactividad computa tiempo inactivo.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Clasificación de Software:</strong> Distingue herramientas laborales (ERP, CRM, Excel, IDE) de ocio personal.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Trust Score Algorítmico:</strong> Aprueba en verde solicitudes legítimas y alerta a los directores ante periodos sin actividad.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3: ROI Financiero -->
+          <div class="pillar-card" id="retorno-inversion">
+            <span class="pillar-badge green">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+              Pilar 03
+            </span>
+            <h3>Retorno de Inversión (ROI) Garantizado</h3>
+            <p>
+              Una solución de bajo costo que se amortiza por completo desde la primera quincena de operación.
+            </p>
+            <ul class="pillar-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>85% de Tiempo de RRHH Ahorrado:</strong> Elimina las jornadas extenuantes de conciliación manual de hojas de cálculo.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Reducción del 35% en Horas Extras:</strong> Erradica de raíz las solicitudes no respaldadas por trabajo comprobado.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Prevención de Litigios y Multas:</strong> Soporte inmutable y trazable ante requerimientos del Ministerio de Trabajo.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Recuperación en Menos de 7 Días:</strong> El ahorro en nómina supera con creces el valor de la suscripción mensual.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DYNAMIC ROI CALCULATOR -->
+    <section class="roi-section" id="calculadora-roi">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Calculadora Financiera</span>
+          <h2 class="section-title">Calcula el Retorno de Inversión para tu Empresa</h2>
+          <p class="section-subtitle">
+            Ajusta los parámetros de tu nómina actual y visualiza el ahorro real mensual proyectado con ChronoWork.
+          </p>
+        </div>
+
+        <div class="roi-card">
+          <div class="roi-card-header">
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <h3 style="font-size:1.25rem;">Simulador de Ahorro y Eficiencia Operativa</h3>
+              <p style="font-size:0.85rem; color:var(--text-muted);">
+                Estimación fundamentada en el Plan Pro Híbrido ($2.40 USD / empleado / mes) y promedios reales del sector B2B.
+              </p>
+            </div>
+
+            <!-- Currency Toggle -->
+            <div class="currency-toggle-wrapper" role="radiogroup" aria-label="Seleccionar moneda">
+              <button class="currency-btn active" id="btn-currency-usd" role="radio" aria-checked="true">USD ($)</button>
+              <button class="currency-btn" id="btn-currency-cop" role="radio" aria-checked="false">COP (Pesos)</button>
+            </div>
+          </div>
+
+          <div class="roi-card-body">
+            <!-- Left: Interactive Sliders -->
+            <div class="roi-inputs-pane">
+              <!-- Slider 1: Employees -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="roi-slider-employees" class="slider-label">Cantidad de Colaboradores</label>
+                  <span class="slider-display-badge" id="slider-val-employees">120 empleados</span>
+                </div>
+                <input 
+                  type="range" 
+                  id="roi-slider-employees" 
+                  class="custom-range-slider" 
+                  min="10" 
+                  max="1500" 
+                  step="10" 
+                  value="120"
+                  aria-label="Cantidad de colaboradores"
+                >
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                  <span>10 colaboradores</span>
+                  <span>500</span>
+                  <span>1,500+ colaboradores</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Overtime Spend -->
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="roi-slider-overtime" class="slider-label">Gasto Mensual Estimado en Horas Extras</label>
+                  <span class="slider-display-badge" id="slider-val-overtime">$3,600 USD / mes</span>
+                </div>
+                <input 
+                  type="range" 
+                  id="roi-slider-overtime" 
+                  class="custom-range-slider" 
+                  min="500" 
+                  max="20000" 
+                  step="250" 
+                  value="3600"
+                  aria-label="Gasto mensual en horas extras"
+                >
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                  <span>Bajo volumen</span>
+                  <span>Medio</span>
+                  <span>Alto volumen de horas extras</span>
+                </div>
+              </div>
+
+              <!-- Software Cost Preview -->
+              <div style="background:var(--bg-surface-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:14px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Inversión en ChronoWork Pro:</span>
+                <strong id="roi-estimated-cost" style="font-size:1.05rem; color:var(--text-title); font-family:var(--font-display);">$288 USD / mes</strong>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Outputs -->
+            <div class="roi-results-pane">
+              <div class="roi-results-grid">
+                <!-- Featured Card: Net Monthly Savings -->
+                <div class="roi-result-card featured">
+                  <span class="roi-result-label">Ahorro Neto Estimado para tu Empresa</span>
+                  <span class="roi-result-val" id="roi-net-monthly">$874 USD</span>
+                  <span class="roi-result-subtext" style="color:var(--pastel-green-text); font-weight:600;">
+                    Equivalente a <strong id="roi-annual-savings">$10,488 USD</strong> de ahorro neto al año
+                  </span>
+                </div>
+
+                <!-- Card 2: HR Hours -->
+                <div class="roi-result-card secondary">
+                  <span class="roi-result-label">Tiempo de RRHH Recuperado</span>
+                  <span class="roi-result-val" id="roi-hr-hours" style="color:var(--primary);">15 horas / mes</span>
+                  <span class="roi-result-subtext">Para labores de bienestar y retención</span>
+                </div>
+
+                <!-- Card 3: Multiplier -->
+                <div class="roi-result-card secondary">
+                  <span class="roi-result-label">Multiplicador de Retorno</span>
+                  <span class="roi-result-val" id="roi-multiplier" style="color:#059669;">4.0x Retorno</span>
+                  <span class="roi-result-subtext">Por cada $1 invertido en la plataforma</span>
+                </div>
+
+                <!-- Card 4: Payback Days -->
+                <div class="roi-result-card secondary" style="grid-column: span 2;">
+                  <span class="roi-result-label">Período de Amortización</span>
+                  <span class="roi-result-val" id="roi-payback-days" style="color:var(--text-title); font-size:1.3rem;">8 días de operación</span>
+                  <span class="roi-result-subtext">La plataforma se paga sola en la primera quincena</span>
+                </div>
+              </div>
+
+              <!-- CTA inside ROI -->
+              <div class="roi-action-box">
+                <button class="btn-primary btn-open-demo-modal" style="width:100%; padding:14px; font-size:0.95rem;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Quiero Recuperar Estos Fondos en Mi Empresa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT TOUR / INTERACTIVE FEATURE TABS -->
+    <section class="tour-section" id="modulos-tour">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Recorrido por la Plataforma</span>
+          <h2 class="section-title">Tecnología de Punta Diseñada para Cero Fricción</h2>
+          <p class="section-subtitle">
+            Explora las cuatro capacidades tecnológicas que diferencian a ChronoWork de cualquier solución genérica del mercado.
+          </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-nav" role="tablist" aria-label="Módulos de ChronoWork">
+          <button class="tab-btn active" data-tab="biometrics" role="tab" aria-selected="true" id="tab-biometrics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            1. Ingesta Biometría
+          </button>
+          <button class="tab-btn" data-tab="legal" role="tab" aria-selected="false" id="tab-legal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            2. Motor Legal de Horas Extras
+          </button>
+          <button class="tab-btn" data-tab="telework" role="tab" aria-selected="false" id="tab-telework">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            3. Teletrabajo & Trust Score
+          </button>
+          <button class="tab-btn" data-tab="payroll" role="tab" aria-selected="false" id="tab-payroll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            4. Exportación a Siigo & Nómina
+          </button>
+        </div>
+
+        <!-- Tab 1: Biometría -->
+        <div class="tab-panel active" id="tab-panel-biometrics" role="tabpanel" aria-labelledby="tab-biometrics">
+          <div class="tab-info">
+            <h3>Importador Universal Multi-Fabricante</h3>
+            <p>
+              Arrastra el archivo Excel o CSV exportado por tu reloj de huella (ZKTeco, Anviz, Dahua, Hikvision). ChronoWork mapea automáticamente las columnas y ejecuta limpieza algorítmica instantánea.
+            </p>
+            <ul class="tab-checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Debounce inteligente de 3 minutos:</strong> Si el empleado puso la huella dos veces por duda, el sistema unifica la marca sin duplicidades.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Identificación de marcas huérfanas:</strong> Avisa a tiempo si falta una entrada o salida para corregirla antes del cierre.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Sin cambiar infraestructura:</strong> Cero gastos en comprar nuevos relojes o desechar el hardware que ya pagaste.</span>
+              </li>
+            </ul>
+            <div style="margin-top:12px;">
+              <a href="app.html" class="btn-secondary" style="font-size:0.85rem;">
+                Probar importador en la demo →
+              </a>
+            </div>
+          </div>
+          <div class="tab-graphic">
+            <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:20px; box-shadow:var(--shadow-sm);">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                <span style="font-weight:700; font-size:0.9rem; color:var(--text-title);">Archivo: Reloj_Bodega_Central.xlsx</span>
+                <span style="background:var(--pastel-green-bg); color:var(--pastel-green-text); font-size:0.75rem; font-weight:700; padding:3px 10px; border-radius:9999px;">100% Procesado</span>
+              </div>
+              <div style="font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-light); padding-bottom:6px;">
+                  <span>Marcaciones detectadas:</span>
+                  <strong>1,482 eventos</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-light); padding-bottom:6px;">
+                  <span>Marcas dobles colapsadas (debounce):</span>
+                  <strong style="color:var(--primary);">38 descartadas</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-light); padding-bottom:6px;">
+                  <span>Inconsistencias corregidas:</span>
+                  <strong style="color:#059669;">12 validadas</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Tiempo de procesamiento:</span>
+                  <strong>1.4 segundos</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Motor Legal -->
+        <div class="tab-panel" id="tab-panel-legal" role="tabpanel" aria-labelledby="tab-legal" hidden>
+          <div class="tab-info">
+            <h3>Motor de Liquidación Estricto con Legislación Local</h3>
+            <p>
+              Calcula con precisión matemática las horas ordinarias, extras diurnas, extras nocturnas y recargos según el Código Sustantivo del Trabajo (Art. 159 al 168) y normativas de la región.
+            </p>
+            <ul class="tab-checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Ventana Nocturna Legal:</strong> Aplica de forma estricta los recargos entre las 21:00 y las 06:00 horas.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Factores Automáticos:</strong> Extra Diurna (1.25x), Extra Nocturna (1.75x) y Recargo Nocturno Ordinario (0.35x).</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Tolerancia de 10 Minutos:</strong> Respeta los márgenes corporativos para no penalizar retrasos menores al inicio del turno.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-graphic">
+            <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:20px;">
+              <h4 style="font-size:0.95rem; margin-bottom:12px; color:var(--text-title);">Matriz de Factores Legales Aplicados</h4>
+              <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; font-size:0.8rem;">
+                <div style="background:var(--bg-surface-subtle); padding:10px; border-radius:var(--radius-md);">
+                  <span style="color:var(--text-muted); display:block;">Horas Ordinarias</span>
+                  <strong style="color:var(--text-title); font-size:1rem;">Hasta 8.0h / día</strong>
+                </div>
+                <div style="background:var(--bg-surface-subtle); padding:10px; border-radius:var(--radius-md);">
+                  <span style="color:var(--text-muted); display:block;">Extra Diurna (HED)</span>
+                  <strong style="color:var(--primary); font-size:1rem;">Factor 1.25x</strong>
+                </div>
+                <div style="background:var(--bg-surface-subtle); padding:10px; border-radius:var(--radius-md);">
+                  <span style="color:var(--text-muted); display:block;">Recargo Nocturno (RN)</span>
+                  <strong style="color:#d97706; font-size:1rem;">Factor 0.35x</strong>
+                </div>
+                <div style="background:var(--bg-surface-subtle); padding:10px; border-radius:var(--radius-md);">
+                  <span style="color:var(--text-muted); display:block;">Extra Nocturna (HEN)</span>
+                  <strong style="color:#7c3aed; font-size:1rem;">Factor 1.75x</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Teletrabajo -->
+        <div class="tab-panel" id="tab-panel-telework" role="tabpanel" aria-labelledby="tab-telework" hidden>
+          <div class="tab-info">
+            <h3>Agente de Teletrabajo Ligero con Trust Score</h3>
+            <p>
+              Cliente de bajo consumo (<25 MB RAM) para laptops corporativas. Monitorea presencia real activa en periféricos (teclado/ratón) y clasifica aplicaciones en productivas u ocio.
+            </p>
+            <ul class="tab-checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Sin Keylogging:</strong> Nunca guarda pulsaciones de teclas ni contraseñas. Cumple 100% con Habeas Data.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Buffer Offline Seguro:</strong> Si el empleado pierde conexión a internet, los eventos se encolan localmente y se transmiten al reconectar.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Corroboración de Horas Extras Remotas:</strong> Cruza la solicitud del empleado con la actividad real registrada en esa misma ventana de tiempo.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-graphic">
+            <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:20px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h4 style="font-size:0.95rem; color:var(--text-title);">Dictamen Forense de Hora Extra</h4>
+                <span style="background:var(--pastel-green-bg); color:var(--pastel-green-text); font-weight:700; font-size:0.75rem; padding:3px 8px; border-radius:9999px;">Aprobado</span>
+              </div>
+              <div style="font-size:0.8rem; display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Franja Reclamada:</span>
+                  <strong>18:00 a 20:00 (120 min)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Actividad Física Registrada:</span>
+                  <strong style="color:#059669;">110 min activos (92%)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Inactividad (Idle):</span>
+                  <strong>10 min</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:var(--text-muted);">Software Activo:</span>
+                  <strong>EXCEL.EXE &bull; Modelo Financiero</strong>
+                </div>
+                <div style="margin-top:6px; padding:8px; background:var(--pastel-green-bg); border-radius:var(--radius-sm); color:var(--pastel-green-text); font-weight:600;">
+                  Trust Score: 95/100 — Respaldado con actividad continua
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Nómina -->
+        <div class="tab-panel" id="tab-panel-payroll" role="tabpanel" aria-labelledby="tab-payroll" hidden>
+          <div class="tab-info">
+            <h3>Pre-Liquidación & Exportación Directa a Nómina</h3>
+            <p>
+              Genera la pre-liquidación en lote lista para exportar a formatos planos compatibles con Siigo Nube, Novasoft, SAP, Buk y sistemas de nómina electrónica.
+            </p>
+            <ul class="tab-checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Flujo de Aprobación Jerárquica:</strong> Los jefes de área aprueban con un clic respaldados por la evidencia forense.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Trazabilidad Inmutable:</strong> Todo ajuste manual queda auditado con usuario, fecha, hora y motivo.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Cierre de Quincena en Segundos:</strong> Exporta a Excel, CSV o conéctate vía API sin reprocesos.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-graphic">
+            <div style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-lg); padding:20px;">
+              <h4 style="font-size:0.95rem; color:var(--text-title); margin-bottom:12px;">Exportador Multi-Formato</h4>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px; border:1px solid var(--border-light); border-radius:var(--radius-md);">
+                  <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    <span>Plano Siigo Nube (.txt / .csv)</span>
+                  </div>
+                  <span style="font-size:0.75rem; background:#ecfdf5; color:#065f46; font-weight:700; padding:2px 8px; border-radius:9999px;">Listo</span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px; border:1px solid var(--border-light); border-radius:var(--radius-md);">
+                  <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem;">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    <span>Matriz Consolidada Excel (.xlsx)</span>
+                  </div>
+                  <span style="font-size:0.75rem; background:#ecfdf5; color:#065f46; font-weight:700; padding:2px 8px; border-radius:9999px;">Listo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARK MATRIX: CHRONOWORK VS COMPETITION -->
+    <section class="benchmark-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Comparativa de Mercado</span>
+          <h2 class="section-title">¿Por Qué las Empresas Eligen ChronoWork?</h2>
+          <p class="section-subtitle">
+            El mercado tradicional está roto: los relojes físicos no ven el teletrabajo, y las herramientas de EE.UU. no entienden la legislación laboral latinoamericana.
+          </p>
+        </div>
+
+        <div class="table-responsive-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th style="width:34%;">Capacidad / Requerimiento</th>
+                <th class="col-highlight" style="width:26%;">ChronoWork SaaS</th>
+                <th style="width:20%;">Relojes Tradicionales (GeoVictoria / Falcon)</th>
+                <th style="width:20%;">Software de EE.UU. (Hubstaff / Time Doctor)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ingesta de relojes de huella existentes (ZKTeco, Anviz)</strong></td>
+                <td class="col-highlight"><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Sí, universal</span></td>
+                <td><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Sí</span></td>
+                <td><span class="table-status-cross"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No</span></td>
+              </tr>
+              <tr>
+                <td><strong>Auditoría de actividad real en teletrabajo (presencia física)</strong></td>
+                <td class="col-highlight"><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Sí, con Trust Score</span></td>
+                <td><span class="table-status-cross"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No (ciegos a PCs)</span></td>
+                <td><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Sí</span></td>
+              </tr>
+              <tr>
+                <td><strong>Liquidación legal de recargos (21:00-06:00, 1.25x, 1.75x)</strong></td>
+                <td class="col-highlight"><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Automática y estricta</span></td>
+                <td><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Parcial</span></td>
+                <td><span class="table-status-cross"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No soportado</span></td>
+              </tr>
+              <tr>
+                <td><strong>Habeas Data (Cero keylogging y cero capturas continuas)</strong></td>
+                <td class="col-highlight"><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 100% Ético y Legal</span></td>
+                <td><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> N/A</span></td>
+                <td><span class="table-status-cross"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Muy invasivo</span></td>
+              </tr>
+              <tr>
+                <td><strong>Exportación lista a Siigo Nube y ERPs colombianos/LatAm</strong></td>
+                <td class="col-highlight"><span class="table-status-check"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Sí, plano nativo</span></td>
+                <td><span class="table-status-cross"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Requiere desarrollo</span></td>
+                <td><span class="table-status-cross"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Incompatible</span></td>
+              </tr>
+              <tr>
+                <td><strong>Costo mensual por empleado</strong></td>
+                <td class="col-highlight"><strong style="color:var(--primary); font-size:1.05rem;">Desde $1.20 a $2.40 USD</strong></td>
+                <td>$3.00 - $5.50 USD</td>
+                <td>$7.00 - $12.00 USD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING PLANS SECTION -->
+    <section class="pricing-section" id="precios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Planes Claros & Transparentes</span>
+          <h2 class="section-title">Elige el Plan que se Adapta a tu Modelo de Trabajo</h2>
+          <p class="section-subtitle">
+            Sin costos ocultos de configuración. Cancela o escala cuando lo necesites.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Plan Starter -->
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Plan Starter</h3>
+              <p>Ideal para empresas con operaciones 100% presenciales y relojes de huella.</p>
+            </div>
+            <div class="pricing-price-box">
+              <span class="price-currency">$</span>
+              <span class="price-amount">1.20</span>
+              <span class="price-unit">USD / empleado / mes</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Importación universal de Excel/CSV (ZKTeco, Anviz)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Motor legal de horas extras (8h, HED, HEN, RN)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Filtro debounce de dobles marcaciones</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Exportación a Excel y plano para Siigo</span>
+              </li>
+            </ul>
+            <button class="btn-secondary btn-open-demo-modal" data-slot="Starter Plan Demo" style="justify-content:center; width:100%;">
+              Agendar Demo Starter
+            </button>
+          </div>
+
+          <!-- Plan Pro (Destacado) -->
+          <div class="pricing-card featured">
+            <span class="featured-plan-badge">Más Elegido por Empresas</span>
+            <div class="pricing-header">
+              <h3>Plan Pro Híbrido</h3>
+              <p>Para empresas con colaboradores presenciales, híbridos y en teletrabajo.</p>
+            </div>
+            <div class="pricing-price-box">
+              <span class="price-currency">$</span>
+              <span class="price-amount" style="color:var(--primary);">2.40</span>
+              <span class="price-unit">USD / empleado / mes</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Todo lo del Plan Starter incluido</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Agente de Teletrabajo para Windows y Mac</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Algoritmo de Trust Score para horas extras</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Clasificador de software laboral vs ocio</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Flujo de aprobación para jefes inmediatos</span>
+              </li>
+            </ul>
+            <button class="btn-primary btn-open-demo-modal" data-slot="Pro Hibrido Demo" style="justify-content:center; width:100%;">
+              Agendar Demo Pro Híbrido
+            </button>
+          </div>
+
+          <!-- Plan Enterprise -->
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Plan Enterprise</h3>
+              <p>Para compañías de más de 500 colaboradores con necesidades de integración a medida.</p>
+            </div>
+            <div class="pricing-price-box">
+              <span class="price-currency">$</span>
+              <span class="price-amount">4.00</span>
+              <span class="price-unit">USD / empleado / mes</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Todo lo del Plan Pro incluido</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Integración directa vía Webhook & API con ERP</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Gestor de cuenta y soporte dedicado 24/7</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Acuerdo de Nivel de Servicio (SLA 99.9%)</span>
+              </li>
+            </ul>
+            <button class="btn-secondary btn-open-demo-modal" data-slot="Enterprise Demo" style="justify-content:center; width:100%;">
+              Hablar con un Consultor
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSUASIVE DEMO BOOKING BANNER SECTION -->
+    <section class="booking-section" id="agendar-demo">
+      <div class="container">
+        <div class="booking-banner">
+          <span style="background:rgba(255,255,255,0.15); color:#ffffff; font-size:0.75rem; font-weight:700; padding:4px 14px; border-radius:9999px; text-transform:uppercase; letter-spacing:0.06em;">
+            Demostración Personalizada
+          </span>
+          <h2>Comprueba en 30 Minutos Cuánto Puedes Ahorrar en Tu Próxima Nómina</h2>
+          <p>
+            Tráete un archivo de tu reloj biométrico actual a la videollamada. Lo subiremos en vivo y te mostraremos exactamente las inconsistencias y el ahorro potencial para tu compañía.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:8px;">
+            <button class="btn-primary btn-open-demo-modal" style="background:#ffffff; color:var(--primary); box-shadow:none; padding:14px 32px; font-size:1rem;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Agendar Llamada de Demostración Ahora
+            </button>
+            <a href="app.html" class="btn-secondary" style="background:transparent; color:#ffffff; border-color:rgba(255,255,255,0.3); padding:13px 24px;">
+              Probar Prototipo Interactivo
+            </a>
+          </div>
+          <span style="font-size:0.8rem; color:#94a3b8;">
+            Atención prioritaria para directores de RRHH, CFOs y Gerentes de Operaciones.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION (ACCESSIBLE ACCORDION) -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Resolución de Dudas</span>
+          <h2 class="section-title">Preguntas Frecuentes de Nuestros Clientes</h2>
+          <p class="section-subtitle">
+            Todo lo que necesitas saber antes de dar el paso hacia la automatización.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <!-- Q1 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span>¿Tengo que reemplazar los relojes de huella que ya tiene mi empresa?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>No, en lo absoluto.</strong> ChronoWork se diseñó para aprovechar la inversión que ya hiciste. Simplemente descargas el archivo habitual de Excel o CSV de tu software de reloj actual (ZKTeco, Anviz, Dahua, Hikvision, etc.) y lo cargas en ChronoWork. La plataforma lo normaliza en segundos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span>¿El agente de teletrabajo es invasivo o registra contraseñas (keylogger)?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>No hacemos keylogging ni capturas continuas de pantalla.</strong> ChronoWork opera bajo un modelo de productividad ética: solo detecta presencia física (movimiento de ratón y pulsaciones para saber si la persona está activa o inactiva) y el título del software en primer plano para saber si es productivo. Protege la intimidad del colaborador y cumple 100% con la ley de Habeas Data y la Ley de Desconexión Laboral.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span>¿Cómo se conecta la pre-liquidación con Siigo u otros programas de nómina?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                ChronoWork genera un archivo plano estructurado exactamente en el formato de novedades que Siigo Nube, Novasoft o SAP requieren. Entras a tu programa contable, seleccionas "Importar Novedades" y en menos de un minuto todas las horas extras y recargos quedan incorporados a la nómina electrónica.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span>¿Qué ocurre si un teletrabajador se queda sin conexión a internet?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                El agente de escritorio cuenta con un buffer local seguro (`local-store.js`). Almacena los eventos de actividad de forma cifrada en la máquina del empleado sin perder ningún minuto de trabajo. Tan pronto recupera la conexión, sincroniza en segundo plano con el servidor de la empresa.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item">
+            <button class="faq-question-btn" aria-expanded="false">
+              <span>¿En qué consiste la llamada de demostración de 30 minutos?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Es una sesión 1 a 1 por Google Meet con un consultor experto en liquidación laboral. Revisaremos cómo opera tu empresa hoy, tus turnos, y si lo deseas, cargaremos un archivo de prueba en tiempo real para mostrarte exactamente el cálculo legal y el ahorro mensual proyectado para tu nómina.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-wrapper">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <span class="brand-text">ChronoWork</span>
+          </div>
+          <p>
+            Plataforma SaaS para liquidación automática de marcaciones biométricas, cálculo legal de horas extras y supervisión ética de productividad en teletrabajo.
+          </p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Producto</h4>
+          <ul class="footer-links">
+            <li><a href="#control-operacional">Control Operacional</a></li>
+            <li><a href="#teletrabajo-etico">Teletrabajo Ético</a></li>
+            <li><a href="#calculadora-roi">Calculadora de ROI</a></li>
+            <li><a href="#modulos-tour">Módulos</a></li>
+            <li><a href="app.html">Demo Interactiva</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Legal & Seguridad</h4>
+          <ul class="footer-links">
+            <li><a href="#faq">Cumplimiento Habeas Data</a></li>
+            <li><a href="#faq">Desconexión Laboral</a></li>
+            <li><a href="#faq">Políticas de Privacidad</a></li>
+            <li><a href="#faq">Términos de Servicio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Contacto</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="btn-open-demo-modal" data-slot="Contacto General">Agendar Demostración</a></li>
+            <li><a href="mailto:soporte@chronowork.com">soporte@chronowork.com</a></li>
+            <li><span style="font-size:0.85rem; color:var(--text-muted);">Bogotá, Colombia &bull; LatAm</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ChronoWork Technologies Inc. Todos los derechos reservados.</p>
+        <div class="security-trust-badges">
+          <div class="security-badge-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Cifrado SSL 256-bit</span>
+          </div>
+          <div class="security-badge-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>PostgreSQL Multi-tenant RLS</span>
+          </div>
+          <div class="security-badge-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            <span>Cumplimiento CST Colombia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ACCESSIBLE DEMO BOOKING MODAL -->
+  <div class="modal-overlay" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Agendar Demostración Personalizada</h3>
+        <button class="modal-close-btn" id="btn-close-modal" aria-label="Cerrar ventana modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Form View -->
+        <div id="modal-form-view">
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;">
+            Completa tus datos corporativos para reservar una sesión de 30 minutos por Google Meet con un especialista en liquidación y normatividad laboral.
+          </p>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lead-fullname" class="form-label">Nombre y Apellidos *</label>
+                <input type="text" id="lead-fullname" class="form-input" placeholder="Ej. Carlos Mendoza" required>
+                <span class="form-error-msg" id="err-fullname"></span>
+              </div>
+              <div class="form-group">
+                <label for="lead-company" class="form-label">Nombre de tu Empresa *</label>
+                <input type="text" id="lead-company" class="form-input" placeholder="Ej. Distribuciones Andinas S.A.S." required>
+                <span class="form-error-msg" id="err-company"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lead-email" class="form-label">Correo Corporativo *</label>
+                <input type="email" id="lead-email" class="form-input" placeholder="nombre@tuempresa.com" required>
+                <span class="form-error-msg" id="err-email"></span>
+                <span class="form-warning-msg" id="warn-email">Recomendado usar tu correo corporativo para acceso prioritario.</span>
+              </div>
+              <div class="form-group">
+                <label for="lead-phone" class="form-label">Celular / WhatsApp *</label>
+                <input type="tel" id="lead-phone" class="form-input" placeholder="+57 312 345 6789" required>
+                <span class="form-error-msg" id="err-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lead-employees" class="form-label">Número Aprox. de Colaboradores *</label>
+                <input type="number" id="lead-employees" class="form-input" min="5" max="10000" placeholder="Ej. 150" required>
+                <span class="form-error-msg" id="err-employees"></span>
+              </div>
+
+              <!-- Custom Select: Biometric Brand (NO native select) -->
+              <div class="form-group">
+                <label id="lbl-biometric" class="form-label">Marca de Reloj Biométrico Actual</label>
+                <div class="custom-select-wrapper" id="select-wrapper-biometric">
+                  <button type="button" class="custom-select-trigger" id="trigger-select-biometric" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-biometric trigger-select-biometric">
+                    <span class="selected-text">ZKTeco (ZKTime / BioTime)</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                  <ul class="custom-select-dropdown" id="dropdown-select-biometric" role="listbox">
+                    <li class="custom-select-option" role="option" aria-selected="true" data-value="ZKTeco (ZKTime / BioTime)">ZKTeco (ZKTime / BioTime)</li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="Anviz & CrossChex">Anviz & CrossChex</li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="Hikvision / Dahua">Hikvision / Dahua</li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="Suprema / Biopad">Suprema / Biopad</li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="No tenemos reloj (Solo Excel)">No tenemos reloj (Solo Excel)</li>
+                    <li class="custom-select-option" role="option" aria-selected="false" data-value="Otra Marca">Otra Marca</li>
+                  </ul>
+                  <input type="hidden" id="hidden-biometric" value="ZKTeco (ZKTime / BioTime)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Select: Preferred Slot -->
+            <div class="form-group">
+              <label id="lbl-slot" class="form-label">Franja Horaria Preferida</label>
+              <div class="custom-select-wrapper" id="select-wrapper-slot">
+                <button type="button" class="custom-select-trigger" id="trigger-select-slot" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-slot trigger-select-slot">
+                  <span class="selected-text">Próximo Martes - 10:00 AM (COT / UTC-5)</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <ul class="custom-select-dropdown" id="dropdown-select-slot" role="listbox">
+                  <li class="custom-select-option" role="option" aria-selected="true" data-value="Próximo Martes - 10:00 AM (COT / UTC-5)">Próximo Martes - 10:00 AM (COT / UTC-5)</li>
+                  <li class="custom-select-option" role="option" aria-selected="false" data-value="Próximo Martes - 03:00 PM (COT / UTC-5)">Próximo Martes - 03:00 PM (COT / UTC-5)</li>
+                  <li class="custom-select-option" role="option" aria-selected="false" data-value="Próximo Miércoles - 11:00 AM (COT / UTC-5)">Próximo Miércoles - 11:00 AM (COT / UTC-5)</li>
+                  <li class="custom-select-option" role="option" aria-selected="false" data-value="Próximo Jueves - 09:30 AM (COT / UTC-5)">Próximo Jueves - 09:30 AM (COT / UTC-5)</li>
+                  <li class="custom-select-option" role="option" aria-selected="false" data-value="Próximo Viernes - 02:00 PM (COT / UTC-5)">Próximo Viernes - 02:00 PM (COT / UTC-5)</li>
+                </ul>
+                <input type="hidden" id="hidden-slot" value="Próximo Martes - 10:00 AM (COT / UTC-5)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lead-challenge" class="form-label">Principal dolor u objetivo que buscas resolver</label>
+              <input type="text" id="lead-challenge" class="form-input" placeholder="Ej. Reducir el tiempo de nómina y controlar horas extras en teletrabajo">
+            </div>
+
+            <button type="submit" class="btn-primary" style="padding:14px; font-size:1rem; margin-top:8px;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Confirmar y Agendar Demostración
+            </button>
+            <p style="font-size:0.75rem; color:var(--text-muted); text-align:center;">
+              Tus datos se encuentran protegidos bajo la Ley 1581 de Protección de Datos (Habeas Data).
+            </p>
+          </form>
+        </div>
+
+        <!-- Confirmation View -->
+        <div id="modal-confirmation" class="modal-confirmation">
+          <div class="confirmation-icon-circle">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size:1.35rem; color:var(--text-title);">¡Demostración Agendada con Éxito!</h3>
+          <p style="font-size:0.9rem; color:var(--text-main); max-width:440px;">
+            Hemos reservado tu espacio. Te enviamos la invitación de Google Meet y los detalles de acceso a tu correo corporativo.
+          </p>
+
+          <div class="confirmation-summary-card" id="confirm-summary-details">
+            <!-- Dynamic Injection -->
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px; width:100%; margin-top:8px;">
+            <a href="app.html" class="btn-primary" style="text-align:center;">
+              Explorar la Demo Interactiva Mientras Llega Tu Sesión →
+            </a>
+            <button type="button" class="btn-secondary" id="btn-reset-booking" style="justify-content:center;">
+              Agendar para Otra Empresa o Fecha
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="landing.js"></script>
+</body>
+</html>

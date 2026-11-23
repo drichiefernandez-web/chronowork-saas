@@ -2,31 +2,25 @@
 Memoria viva del proyecto entre sesiones (máximo ~50 líneas).
 
 ## Estado actual
-- MVP Rediseñado con estética limpia (Dabang Soft SaaS Light Theme), tipografía Poppins + Plus Jakarta Sans.
-- Barra superior con menú frontal derecho completo (selector de país/moneda, campana con alerta, avatar con rol y botón CTA).
-- Tarjetas de resumen en 4 colores pastel (Rosa, Amarillo, Verde menta, Lavanda) y gráficos de curvas suaves / columnas dobles.
-- 10 pruebas unitarias en verde con `node --test` (asistencia, teletrabajo y buffer offline).
-- Base de datos relacional multi-tenant (`database/schema.sql`) lista para PostgreSQL/Supabase con RLS.
-- Dashboard web interactivo (`web/`) funcional con importador de Excel, matriz de liquidación y monitor de teletrabajo.
-- Prototipo del agente de teletrabajo (`agent/`) con algoritmo de validación de Trust Score verificado.
-
-- Documento ejecutivo de sustentación para socios generado en docs/PROYECTO_SUSTENTACION_SOCIOS.md.
-- Repositorio remoto sincronizado en GitHub: https://github.com/drichiefernandez-web/chronowork-saas (rama main).
-- Despliegue en producción activo en Vercel: https://chronowork-saas.vercel.app (público para visualización directa).
+- Landing Page B2B de alta conversión publicada en `web/index.html` y `web/landing.html`, con diseño Dabang Soft SaaS.
+- Dashboard funcional del producto preservado en `web/app.html` con enlace directo de demo interactiva.
+- Simulador interactivo de ROI dinámico en tiempo real (en USD y COP) con motor testeado en `src/engine/roi-calculator.js`.
+- Modal accesible de agendamiento de demostración 1 a 1 con formulario de calificación, validación en vivo y sin `<select>` nativo.
+- 16 pruebas unitarias automáticas en verde con `node --test` (asistencia, teletrabajo, buffer offline y lógica comercial de ROI).
+- Base de datos relacional multi-tenant (`database/schema.sql`) en PostgreSQL/Supabase con RLS y despliegue en Vercel.
 
 ## Decisiones (y por qué)
-- **Vanilla Web (HTML/CSS/JS)**: Permite carga instantánea sin proceso de build (`npm run build`) ni roturas de empaquetadores.
-- **Spec-Anchored (SDD)**: Las especificaciones se mantienen vivas en `specs/` guiando cada iteración y cambio.
-- **Algoritmos de cálculo puros**: Separados en módulos testeables con `node --test` nativo sin librerías de prueba externas.
-- **Habeas Data & Privacidad**: Monitoreo de presencia real (idle vs active) sin registrar pulsaciones de teclas (anti-keylogger).
+- **Landing como Puerta de Entrada (`web/index.html`)**: El tráfico entrante al dominio SaaS debe convertirse comercialmente antes de navegar por el software interno.
+- **Demo Interactiva Integrada (`web/app.html`)**: Permite que prospectos calificados prueben el producto real de inmediato, reduciendo el ciclo de venta.
+- **Calculadora de ROI Dinámica**: Sustenta la propuesta económica mostrando recuperación de inversión en menos de 10 días y 85% de ahorro en tiempo de nómina.
+- **Cumplimiento Design Doctrine**: Cero emojis (solo SVGs limpios con currentColor), diseño mobile-first y controles select accesibles.
 
 ## Aprendizajes y errores a evitar
-- Nunca calcular fechas con milisegundos crudos ni parsear fechas con `toISOString()` en horas locales.
-- No procesar marcaciones biométricas sin tolerancia (debounce de 3-5 min para evitar doble marcación accidental).
+- Nunca calcular fechas con milisegundos crudos ni parsear fechas con `toISOString()` en horas locales (`America/Bogota`).
+- Mantener validación sin selectores nativos para asegurar coherencia visual y paridad de accesibilidad por teclado.
 
 ## Próximos pasos
-- [x] Documento de sustentación para socios e inversionistas finalizado.
-- [x] Repositorio en GitHub generado y desplegado con historial de commits.
-- [x] Despliegue en producción en Vercel activo y accesible públicamente.
-- [ ] Fase 2: Configurar cliente ligero en Tauri v2 / Rust e integraciones webhook para Siigo Nube.
-
+- [x] Especificación SDD (`specs/003-sales-landing-page/`) completada y aprobada.
+- [x] Landing page persuasiva con identidad corporativa Dabang Soft SaaS implementada.
+- [x] Calculadora de ROI y agendador de llamadas de demostración funcionales.
+- [ ] Conectar webhook del agendador con Google Calendar / CRM y continuar con Fase 2 (cliente de escritorio Tauri v2 / Rust).
