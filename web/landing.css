@@ -216,12 +216,74 @@ button, input, textarea {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
-/* Hide secondary text button in header on mobile to prevent overflow */
-.site-header .btn-secondary {
+/* Secondary header demo link: hidden by default, visible on desktop */
+.nav-actions .nav-btn-demo {
   display: none;
+}
+
+.header-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+}
+
+.header-cta-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36);
+  color: #ffffff;
+}
+
+.header-cta-btn:active {
+  background: var(--primary-active);
+  transform: translateY(0);
+}
+
+.header-cta-btn .header-cta-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.header-cta-btn .btn-text-full {
+  display: none;
+}
+
+.header-cta-btn .btn-text-short {
+  display: inline;
+}
+
+@media (min-width: 641px) {
+  .header-cta-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    min-height: 44px;
+    gap: 8px;
+  }
+  .header-cta-btn .btn-text-full {
+    display: inline;
+  }
+  .header-cta-btn .btn-text-short {
+    display: none;
+  }
 }
 
 .btn-secondary {
@@ -284,14 +346,59 @@ button, input, textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
   border-radius: var(--radius-md);
-  background: #ffffff;
-  border: 1px solid var(--border-hairline);
-  color: var(--text-title);
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
   cursor: pointer;
   flex-shrink: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  padding: 0;
+  margin-left: 2px;
+}
+
+.mobile-menu-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: var(--primary);
+}
+
+.mobile-menu-btn:active {
+  transform: scale(0.96);
+  background: #e2e8f0;
+}
+
+.mobile-menu-btn svg {
+  display: block;
+  stroke: #0f172a;
+  stroke-width: 2.5;
+  transition: transform 0.25s ease;
+}
+
+.mobile-menu-btn:hover svg {
+  stroke: var(--primary);
+}
+
+.hamburger-line {
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+.mobile-menu-btn.active .line-top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-btn.active .line-middle {
+  opacity: 0;
+}
+
+.mobile-menu-btn.active .line-bottom {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .mobile-drawer {
@@ -1914,6 +2021,30 @@ button, input, textarea {
   color: var(--text-muted);
 }
 
+.footer-legal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.footer-legal-copy p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.footer-legal-copy .designed-by {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.footer-legal-copy .designed-by strong {
+  color: var(--text-title);
+  font-weight: 600;
+}
+
 .security-trust-badges {
   display: flex;
   flex-wrap: wrap;
@@ -1940,6 +2071,30 @@ button, input, textarea {
 /* ==========================================================================
    Responsive Breakpoints (Mobile-First Upward Expansion)
    ========================================================================== */
+@media (max-width: 480px) {
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-logo svg {
+    width: 18px;
+    height: 18px;
+  }
+  .brand-text {
+    font-size: 1.12rem;
+  }
+  .brand-wrapper {
+    gap: 8px;
+  }
+  .nav-actions {
+    gap: 10px;
+  }
+  .header-cta-btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+}
+
 @media (min-width: 640px) {
   .hero-cta-group {
     flex-direction: row;
@@ -1953,20 +2108,17 @@ button, input, textarea {
   .footer-bottom {
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-legal-copy {
+    text-align: left;
   }
 }
 
 @media (min-width: 768px) {
   .brand-badge {
     display: inline-block;
-  }
-
-  .nav-links {
-    display: flex;
-  }
-
-  .mobile-menu-btn {
-    display: none;
   }
 
   .dilemma-grid {
@@ -1985,6 +2137,19 @@ button, input, textarea {
     grid-template-columns: 2fr 1fr 1fr 1fr;
   }
 }
+
+@media (min-width: 1024px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+  }
+
+  .nav-actions .nav-btn-demo {
+    display: inline-flex;
+  }
 
 @media (min-width: 1024px) {
   .hero-section {

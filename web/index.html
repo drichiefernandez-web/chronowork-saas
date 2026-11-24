@@ -46,7 +46,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="app.html" class="btn-secondary" title="Explora la aplicación funcional">
+        <a href="app.html" class="btn-secondary nav-btn-demo" title="Explora la aplicación funcional">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
@@ -55,14 +55,21 @@
           </svg>
           Probar Demo en Vivo
         </a>
-        <button class="btn-primary btn-open-demo-modal" data-slot="Lunes 10:00 AM">
-          Agendar Demostración
+        <button class="btn-primary btn-open-demo-modal header-cta-btn" data-slot="Lunes 10:00 AM">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" class="header-cta-icon" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="btn-text-full">Agendar Demostración</span>
+          <span class="btn-text-short">Agendar</span>
         </button>
         <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" class="hamburger-line line-top"></line>
+            <line x1="3" y1="12" x2="21" y2="12" class="hamburger-line line-middle"></line>
+            <line x1="3" y1="18" x2="21" y2="18" class="hamburger-line line-bottom"></line>
           </svg>
         </button>
       </div>
@@ -1174,7 +1181,10 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 ChronoWork Technologies Inc. Todos los derechos reservados.</p>
+        <div class="footer-legal-copy">
+          <p>&copy; 2026 ChronoWork Technologies Inc. Todos los derechos reservados.</p>
+          <p class="designed-by">Diseñado y Desarrollado por <strong>Vektra Automation</strong>. Todos los derechos reservados.</p>
+        </div>
         <div class="security-trust-badges">
           <div class="security-badge-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>

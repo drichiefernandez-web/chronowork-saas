@@ -614,17 +614,30 @@
     const drawer = document.getElementById('mobile-drawer');
 
     if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', () => {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const isOpen = drawer.classList.contains('open');
         drawer.classList.toggle('open', !isOpen);
+        menuBtn.classList.toggle('active', !isOpen);
         menuBtn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
       });
 
-      drawer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
+      // Close drawer when clicking any link or button inside drawer
+      drawer.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', () => {
           drawer.classList.remove('open');
+          menuBtn.classList.remove('active');
           menuBtn.setAttribute('aria-expanded', 'false');
         });
+      });
+
+      // Close drawer when clicking outside
+      document.addEventListener('click', (e) => {
+        if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+          drawer.classList.remove('open');
+          menuBtn.classList.remove('active');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
       });
     }
   }
