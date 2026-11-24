@@ -1610,6 +1610,69 @@ button, input, textarea {
   font-size: 0.85rem;
 }
 
+.calendar-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (min-width: 480px) {
+  .calendar-actions-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.btn-calendar-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  color: var(--text-title);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn-calendar-action:hover {
+  background: var(--bg-surface-subtle);
+  border-color: #cbd5e1;
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.tier-badge.enterprise {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+.tier-badge.mid-market {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+}
+.tier-badge.growth {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
 /* ==========================================================================
    FAQ Section (Accessible Accordion)
    ========================================================================== */

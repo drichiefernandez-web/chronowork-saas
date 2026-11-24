@@ -380,17 +380,65 @@
 
         // Success: Format Lead Payload and Show Confirmation
         const bookingId = 'CW-' + Math.floor(100000 + Math.random() * 900000);
-        const confirmationSummary = document.getElementById('confirm-summary-details');
+        const tierInfo = classifyLeadTierClient(employeeCount);
+        
+        const bookingData = {
+          bookingCode: bookingId,
+          fullName,
+          companyName: company,
+          workEmail,
+          phone,
+          employeeCount,
+          tier: tierInfo.tier,
+          tierLabel: tierInfo.label,
+          biometricBrand: LandingState.selectedBiometric,
+          preferredSlot: LandingState.selectedSlot,
+          primaryChallenge: challenge,
+          createdAt: new Date().toISOString()
+        };
 
+        // Persist locally in buffer and attempt webhook
+        saveLeadToLocalStorage(bookingData);
+        dispatchLeadWebhookClient(bookingData);
+
+        // Update Google Calendar Link
+        const btnGoogleCal = document.getElementById('btn-add-google-cal');
+        if (btnGoogleCal) {
+          btnGoogleCal.href = generateGoogleCalendarUrlClient(bookingData);
+        }
+
+        // Setup .ics file download button
+        const btnDownloadIcs = document.getElementById('btn-download-ics');
+        if (btnDownloadIcs) {
+          btnDownloadIcs.onclick = function (ev) {
+            ev.preventDefault();
+            const icsContent = generateICalContentClient(bookingData);
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const downloadUrl = URL.createObjectURL(blob);
+            const tempLink = document.createElement('a');
+            tempLink.href = downloadUrl;
+            tempLink.download = `demostracion-chronowork-${bookingId}.ics`;
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+            URL.revokeObjectURL(downloadUrl);
+          };
+        }
+
+        const confirmationSummary = document.getElementById('confirm-summary-details');
         if (confirmationSummary) {
           confirmationSummary.innerHTML = `
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <span style="color:var(--text-muted);">Código de Cita:</span>
-              <strong style="color:var(--primary); font-family:var(--font-display);">${bookingId}</strong>
+              <strong style="color:var(--primary); font-family:var(--font-display); font-size:1.05rem;">${bookingId}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="color:var(--text-muted);">Segmento Empresa:</span>
+              <span class="tier-badge ${tierInfo.class}">${tierInfo.label}</span>
             </div>
             <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
               <span style="color:var(--text-muted);">Empresa:</span>
-              <strong>${escapeHtml(company)}</strong>
+              <strong>${escapeHtml(company)} (${employeeCount} empleados)</strong>
             </div>
             <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
               <span style="color:var(--text-muted);">Contacto:</span>
@@ -421,6 +469,109 @@
         if (bookingForm) bookingForm.reset();
       });
     }
+  }
+
+  // Inbound Lead Helpers
+  function classifyLeadTierClient(employeeCount) {
+    const count = parseInt(employeeCount, 10) || 10;
+    if (count >= 250) return { tier: 'Enterprise', label: 'Tier 1 • Enterprise (>250 colab)', class: 'enterprise' };
+    if (count >= 50) return { tier: 'Mid-Market', label: 'Tier 2 • Mid-Market (50-249 colab)', class: 'mid-market' };
+    return { tier: 'Growth', label: 'Tier 3 • Growth (<50 colab)', class: 'growth' };
+  }
+
+  function computeMeetingDatesClient(slotString = '') {
+    const start = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
+    const isPM = /PM/i.test(slotString);
+    const matchTime = slotString.match(/(\d{1,2}):(\d{2})/);
+    if (matchTime) {
+      let hours = parseInt(matchTime[1], 10);
+      const minutes = parseInt(matchTime[2], 10);
+      if (isPM && hours < 12) hours += 12;
+      if (!isPM && hours === 12) hours = 0;
+      start.setHours(hours, minutes, 0, 0);
+    } else {
+      start.setHours(10, 0, 0, 0);
+    }
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    const toICal = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    return {
+      start,
+      end,
+      startICal: toICal(start),
+      endICal: toICal(end)
+    };
+  }
+
+  function generateGoogleCalendarUrlClient(booking) {
+    const dates = computeMeetingDatesClient(booking.preferredSlot);
+    const company = booking.companyName || 'Empresa';
+    const title = `Demostración ChronoWork: Liquidación y Teletrabajo - ${company}`;
+    const description = `Demostración 1 a 1 de ChronoWork para ${company}.\n\nObjetivos:\n1. Diagnóstico de archivo biométrico (${booking.biometricBrand}).\n2. Cálculo legal de horas extras y recargos.\n3. Auditoría de teletrabajo con Trust Score.\n\nID Reserva: ${booking.bookingCode}\nEnlace Meet: https://meet.google.com/cw-demo-session`;
+
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: `${dates.startICal}/${dates.endICal}`,
+      details: description,
+      location: 'Google Meet (meet.google.com/cw-demo-session)'
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function generateICalContentClient(booking) {
+    const dates = computeMeetingDatesClient(booking.preferredSlot);
+    const code = booking.bookingCode;
+    const company = booking.companyName || 'Empresa';
+    return [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//ChronoWork Technologies//Inbound Sales Engine//ES',
+      'CALSCALE:GREGORIAN',
+      'METHOD:REQUEST',
+      'BEGIN:VEVENT',
+      `UID:${code}@chronowork.com`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+      `DTSTART:${dates.startICal}`,
+      `DTEND:${dates.endICal}`,
+      `SUMMARY:Demostración ChronoWork: Liquidación y Teletrabajo - ${company}`,
+      `DESCRIPTION:Demostración 1 a 1 de ChronoWork para ${company}. ID de Cita: ${code}. Enlace Meet: meet.google.com/cw-demo-session`,
+      'LOCATION:Google Meet (meet.google.com/cw-demo-session)',
+      'STATUS:CONFIRMED',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Recordatorio Demostración ChronoWork',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+  }
+
+  function saveLeadToLocalStorage(booking) {
+    try {
+      const existing = JSON.parse(localStorage.getItem('chronowork_inbound_leads') || '[]');
+      existing.unshift(booking);
+      localStorage.setItem('chronowork_inbound_leads', JSON.stringify(existing.slice(0, 50)));
+    } catch (e) {
+      console.warn('Could not save lead to localStorage', e);
+    }
+  }
+
+  function dispatchLeadWebhookClient(booking) {
+    const webhookUrl = window.CHRONOWORK_WEBHOOK_URL;
+    if (!webhookUrl) {
+      console.info('ChronoWork: Lead guardado en buffer local. Configura window.CHRONOWORK_WEBHOOK_URL para despacho a Slack/CRM.', booking);
+      return;
+    }
+    fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        eventType: 'inbound_lead.demo_booked',
+        booking
+      })
+    }).catch(err => console.warn('ChronoWork: Fallo despacho de webhook (lead retenido en buffer)', err));
+  }
   }
 
   function escapeHtml(str) {
