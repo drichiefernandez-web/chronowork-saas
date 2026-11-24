@@ -629,6 +629,33 @@
     }
   }
 
+  /**
+   * Mobile Sticky Bar Scroll Controller
+   */
+  function initMobileStickyBar() {
+    const stickyBar = document.getElementById('mobile-sticky-bar');
+    if (!stickyBar) return;
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY || window.pageYOffset;
+          const heroEl = document.querySelector('.hero-section');
+          const heroHeight = heroEl ? heroEl.offsetHeight : 400;
+          
+          if (scrollY > heroHeight * 0.65 && !LandingState.isModalOpen) {
+            stickyBar.classList.add('visible');
+          } else {
+            stickyBar.classList.remove('visible');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
   // DOM Content Loaded Execution
   document.addEventListener('DOMContentLoaded', () => {
     initROICalculator();
@@ -636,6 +663,7 @@
     initBookingModal();
     initFAQ();
     initMobileMenu();
+    initMobileStickyBar();
   });
 
 })();

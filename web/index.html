@@ -6,6 +6,8 @@
   <title>ChronoWork - Software B2B de Liquidación de Horas Extras y Auditoría de Teletrabajo</title>
   <meta name="description" content="ChronoWork unifica relojes biométricos de huella física con un agente inteligente de teletrabajo. Liquida horas extras legales con cálculo exacto y auditoría ética sin invasión de privacidad.">
   <meta name="keywords" content="liquidación horas extras, biométrico ZKTeco, control de asistencia, teletrabajo productivo, Siigo nómina, recargo nocturno, trust score teletrabajo">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>">
@@ -828,6 +830,12 @@
           </p>
         </div>
 
+        <div class="table-scroll-hint">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Desliza horizontalmente para comparar proveedores</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+
         <div class="table-responsive-wrapper">
           <table class="comparison-table">
             <thead>
@@ -1345,6 +1353,17 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Floating Sticky CTA Bar for Mobile Viewports -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Acceso rápido a demostración">
+    <div class="mobile-sticky-info">
+      <strong>ChronoWork SaaS</strong>
+      <span>Diagnóstico y Demo 1 a 1</span>
+    </div>
+    <button class="btn-primary btn-open-demo-modal" data-slot="Mobile Quick CTA" style="padding:9px 18px; font-size:0.85rem; min-height:40px;">
+      Agendar Demo
+    </button>
   </div>
 
   <script src="landing.js"></script>
