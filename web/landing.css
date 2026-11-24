@@ -137,8 +137,8 @@ button, input, textarea {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-light);
@@ -378,6 +378,7 @@ button, input, textarea {
   stroke: #0f172a;
   stroke-width: 2.5;
   transition: transform 0.25s ease;
+  pointer-events: none;
 }
 
 .mobile-menu-btn:hover svg {
@@ -412,14 +413,15 @@ button, input, textarea {
   display: none;
   flex-direction: column;
   gap: 16px;
-  z-index: 99;
+  z-index: 999;
   border-top: 1px solid var(--border-light);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
 }
 
 .mobile-drawer.open {
-  display: flex;
+  display: flex !important;
 }
 
 .mobile-nav-link {

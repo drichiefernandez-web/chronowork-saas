@@ -572,7 +572,6 @@
       })
     }).catch(err => console.warn('ChronoWork: Fallo despacho de webhook (lead retenido en buffer)', err));
   }
-  }
 
   function escapeHtml(str) {
     return str.replace(/[&<>'"]/g, 
@@ -614,13 +613,26 @@
     const drawer = document.getElementById('mobile-drawer');
 
     if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
+      function toggleMenu(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
         const isOpen = drawer.classList.contains('open');
-        drawer.classList.toggle('open', !isOpen);
-        menuBtn.classList.toggle('active', !isOpen);
-        menuBtn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
-      });
+        if (isOpen) {
+          drawer.classList.remove('open');
+          menuBtn.classList.remove('active');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        } else {
+          drawer.classList.add('open');
+          menuBtn.classList.add('active');
+          menuBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      menuBtn.addEventListener('click', toggleMenu);
 
       // Close drawer when clicking any link or button inside drawer
       drawer.querySelectorAll('a, button').forEach(el => {
@@ -628,15 +640,19 @@
           drawer.classList.remove('open');
           menuBtn.classList.remove('active');
           menuBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
         });
       });
 
       // Close drawer when clicking outside
       document.addEventListener('click', (e) => {
-        if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
-          drawer.classList.remove('open');
-          menuBtn.classList.remove('active');
-          menuBtn.setAttribute('aria-expanded', 'false');
+        if (drawer.classList.contains('open')) {
+          if (!drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+            drawer.classList.remove('open');
+            menuBtn.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
         }
       });
     }
@@ -669,14 +685,20 @@
     }, { passive: true });
   }
 
-  // DOM Content Loaded Execution
-  document.addEventListener('DOMContentLoaded', () => {
+  // Resilient Execution across all loading states
+  function initAll() {
     initROICalculator();
     initProductTabs();
     initBookingModal();
     initFAQ();
     initMobileMenu();
     initMobileStickyBar();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
 
 })();
