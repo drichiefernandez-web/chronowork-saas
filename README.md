@@ -1,13 +1,15 @@
-# ChronoWork - Suite SaaS de Gestión de Asistencia y Teletrabajo
+# ChronoWork — Suite SaaS de Gestión de Asistencia y Teletrabajo
 
 Plataforma B2B para automatizar la liquidación de registros biométricos, cálculo legal de horas extras y auditoría no invasiva de productividad en teletrabajo.
+
+**Stack:** PostgreSQL / Supabase (RLS multi-tenant) · JavaScript / Node.js · HTML5 / CSS3 · Arquitectura Agéntica
 
 ---
 
 ## 📁 Estructura del Repositorio
 
-```
-Saas MCP/
+```text
+chronowork-saas/
 ├── docs/                                # Documentación formal del producto
 │   ├── PRODUCT_SPECIFICATION.md         # Especificación funcional completa, requerimientos y roadmap
 │   ├── DATA_MODEL.md                    # Diccionario de entidades, reglas de negocio y diagrama ERD
@@ -32,10 +34,9 @@ Saas MCP/
 ## 🚀 Cómo Ejecutar los Proyectos Localmente
 
 ### 1. Probar la Plataforma Web (Dashboard de RRHH)
-Puedes abrir directamente el archivo [web/index.html](file:///c:/Users/dipto/OneDrive/Desktop/Saas%20MCP/web/index.html) en tu navegador preferido (Google Chrome, Edge, etc.) o servirlo con cualquier servidor local:
+Puedes abrir directamente el archivo [web/index.html](web/index.html) en tu navegador o servirlo localmente:
 
 ```bash
-# Opción con npx serve:
 npx serve web -p 3000
 ```
 Luego visita `http://localhost:3000` en tu navegador.
@@ -44,7 +45,6 @@ Luego visita `http://localhost:3000` en tu navegador.
 El prototipo del agente audita horas extras y calcula el **Trust Score** de productividad:
 
 ```bash
-# Ejecutar la simulación de corroboración de horas extras:
 node agent/test-verify.js
 ```
 
@@ -54,6 +54,6 @@ node agent/test-verify.js
 
 1. **Importador Universal de Biométricos:** Procesa archivos Excel/CSV de ZKTeco, Anviz, Dahua, etc., detectando entradas, salidas y turnos sin intervención manual.
 2. **Motor Legal de Liquidación de Horas:** Calcula automáticamente horas ordinarias, Horas Extras Diurnas (HED 1.25x), Horas Extras Nocturnas (HEN 1.75x) y Recargos Nocturnos (RN 0.35x).
-3. **Agente de Teletrabajo No Invasivo:** Mide tiempo activo vs inactivo en laptops corporativas sin vulnerar la intimidad (cero keylogging ni capturas de pantalla continuas).
+3. **Agente de Teletrabajo No Invasivo:** Mide tiempo activo vs. inactivo en laptops corporativas sin vulnerar la intimidad (cero keylogging ni capturas de pantalla continuas).
 4. **Auditoría y Corroboración de Horas Extras Remotas:** Cruza las horas solicitadas con la actividad real registrada por el agente, asignando un puntaje de confiabilidad (*Trust Score*).
 5. **Exportación a Software de Nómina:** Descarga archivos planos listos para importar a Siigo, Novasoft, SAP o sistemas de nómina electrónica.
