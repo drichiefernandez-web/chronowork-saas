@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3333;
-const ROOT = path.join(__dirname, '..', 'web');
+const LANDING_ROOT = path.join(__dirname, '..', 'landing');
+const APP_ROOT = path.join(__dirname, '..', 'app');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -16,11 +17,22 @@ const MIME = {
   '.ico': 'image/x-icon'
 };
 
+function resolveTarget(reqUrl) {
+  const cleanUrl = reqUrl.split('?')[0];
+  if (cleanUrl === '/app' || cleanUrl.startsWith('/app/')) {
+    const sub = cleanUrl.replace(/^\/app\/?/, '') || 'index.html';
+    return path.join(APP_ROOT, path.normalize(sub).replace(/^(\.\.[\/\\])+/, ''));
+  }
+  if (cleanUrl === '/landing' || cleanUrl.startsWith('/landing/')) {
+    const sub = cleanUrl.replace(/^\/landing\/?/, '') || 'index.html';
+    return path.join(LANDING_ROOT, path.normalize(sub).replace(/^(\.\.[\/\\])+/, ''));
+  }
+  const sub = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
+  return path.join(LANDING_ROOT, path.normalize(sub).replace(/^(\.\.[\/\\])+/, ''));
+}
+
 const server = http.createServer((req, res) => {
-  let reqPath = req.url.split('?')[0];
-  if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
-  const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
-  const filePath = path.join(ROOT, safePath);
+  const filePath = resolveTarget(req.url);
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
@@ -35,5 +47,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`ChronoWork local server running at http://localhost:${PORT}/`);
+  console.log(`ChronoWork local dev server:`);
+  console.log(`  - Landing (Cloudflare Pages): http://localhost:${PORT}/`);
+  console.log(`  - Producto (Vercel / App):    http://localhost:${PORT}/app/`);
 });
