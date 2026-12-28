@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Interactiva Comercial | ChronoWork SaaS</title>
+  <meta name="description" content="Explora la simulación comercial de ChronoWork: liquidación automática de biométricos y auditoría ética de teletrabajo.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <style>
+    .demo-banner { background: linear-gradient(90deg, #eef2ff 0%, #f5f3ff 100%); border-bottom: 1px solid #c7d2fe; padding: 10px 0; font-size: 0.84rem; color: #3730a3; }
+    .demo-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .demo-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .demo-shell { padding: 32px 0 84px; background: var(--bg-canvas); min-height: calc(100vh - 180px); }
+    .demo-tabs-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .demo-tab-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; min-height: 44px; border-radius: var(--radius-pill); border: 1px solid var(--border-hairline); background: #ffffff; color: var(--text-secondary); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition-fast); }
+    .demo-tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); box-shadow: var(--shadow-primary); }
+    .demo-panel { display: none; }
+    .demo-panel.active { display: block; }
+    .demo-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .demo-kpi-card { background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .demo-kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; display: block; }
+    .demo-kpi-val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--text-title); }
+    .demo-kpi-sub { font-size: 0.78rem; color: #059669; font-weight: 600; margin-top: 4px; display: block; }
+    .demo-card { background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-sm); }
+    .demo-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .demo-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .demo-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.88rem; }
+    .demo-table th { text-align: left; padding: 12px; border-bottom: 1px solid var(--border-light); color: var(--text-muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .demo-table td { padding: 14px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-title); }
+    .pill-status { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 0.76rem; font-weight: 600; }
+    .pill-ok { background: #ecfdf5; color: #047857; }
+    .pill-warn { background: #fffbeb; color: #b45309; }
+    .pill-bad { background: #fff1f2; color: #be123c; }
+    .trust-meter { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 8px; }
+    .trust-fill { height: 100%; border-radius: 999px; }
+    .demo-telework-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-wrapper" style="text-decoration:none;">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        </div>
+        <span class="brand-text">ChronoWork</span>
+        <span class="brand-badge">Demo Comercial</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-secondary" style="display:inline-flex; padding:8px 16px; min-height:40px; font-size:0.86rem;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Volver a Ventas
+        </a>
+        <a href="index.html#calculadora-roi" class="header-cta-btn">
+          <span class="btn-text-full">Agendar Demostración 1 a 1</span>
+          <span class="btn-text-short">Agendar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="demo-banner">
+    <div class="container demo-banner-inner">
+      <div class="demo-badge">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span>Entorno Demo Comercial Simulado — Datos ficticios para evaluación visual de gerencia y RRHH.</span>
+      </div>
+      <a href="index.html#precios" style="font-weight:700; color:var(--primary); text-decoration:underline;">Ver planes y precios</a>
+    </div>
+  </div>
+  <main class="demo-shell">
+    <div class="container">
+      <div style="margin-bottom: 24px;">
+        <h1 style="font-family:var(--font-display); font-size:clamp(1.45rem, 3vw, 2rem); color:var(--text-title); margin-bottom:6px;">Recorrido Interactivo de ChronoWork</h1>
+        <p style="color:var(--text-secondary); max-width:720px; font-size:0.95rem;">Prueba cómo ChronoWork depura marcaciones biométricas multimarca y audita solicitudes de horas extras remotas antes de exportar a nómina.</p>
+      </div>
+      <div class="demo-tabs-bar" role="tablist" aria-label="Vistas de demostración">
+        <button class="demo-tab-btn active" data-demo-tab="overview" role="tab" aria-selected="true">Resumen de Quincena</button>
+        <button class="demo-tab-btn" data-demo-tab="biometric" role="tab" aria-selected="false">Simulador Biométrico Excel</button>
+        <button class="demo-tab-btn" data-demo-tab="telework" role="tab" aria-selected="false">Auditoría Teletrabajo (Trust Score)</button>
+      </div>
+      <section class="demo-panel active" id="demo-panel-overview">
+        <div class="demo-kpi-grid">
+          <div class="demo-kpi-card"><span class="demo-kpi-label">Colaboradores Procesados</span><span class="demo-kpi-val">248</span><span class="demo-kpi-sub">100% turnos conciliados</span></div>
+          <div class="demo-kpi-card"><span class="demo-kpi-label">Horas Extras Validadas</span><span class="demo-kpi-val">184.5 h</span><span class="demo-kpi-sub">HED 1.25x y HEN 1.75x automáticas</span></div>
+          <div class="demo-kpi-card"><span class="demo-kpi-label">Fuga Evitada en Remoto</span><span class="demo-kpi-val">$4,820,000 COP</span><span class="demo-kpi-sub" style="color:#d97706;">19 solicitudes alertadas por inactividad</span></div>
+          <div class="demo-kpi-card"><span class="demo-kpi-label">Tiempo de Liquidación</span><span class="demo-kpi-val">1m 42s</span><span class="demo-kpi-sub">Antes: 2.5 días en Excel</span></div>
+        </div>
+        <div class="demo-card">
+          <div class="demo-card-head">
+            <div><h2 style="font-size:1.1rem; color:var(--text-title);">Pre-liquidación Consolidada (Ejemplo)</h2><p style="font-size:0.84rem; color:var(--text-muted);">Cálculo automático bajo regla nocturna legal (21:00 - 06:00) y tolerancia de 10 minutos.</p></div>
+            <button id="demo-btn-export" class="btn-primary" style="padding:10px 18px; min-height:40px; font-size:0.85rem;">Simular Exportación Siigo</button>
+          </div>
+          <div class="demo-table-scroll">
+            <table class="demo-table">
+              <thead><tr><th>Colaborador</th><th>Modalidad</th><th>Turno</th><th>Ord.</th><th>HED (1.25x)</th><th>HEN (1.75x)</th><th>Dictamen</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Carlos Mendoza</strong></td><td>Remoto</td><td>08:00 - 17:00</td><td>8.0h</td><td>2.0h</td><td>0.0h</td><td><span class="pill-status pill-ok">Aprobado (Trust 94%)</span></td></tr>
+                <tr><td><strong>Santiago Torres</strong></td><td>Presencial (ZKTeco)</td><td>07:00 - 16:30</td><td>8.0h</td><td>3.0h</td><td>0.0h</td><td><span class="pill-status pill-ok">Huella Verificada</span></td></tr>
+                <tr><td><strong>Laura Méndez</strong></td><td>Remoto</td><td>08:00 - 17:00</td><td>8.0h</td><td>2.5h</td><td>0.0h</td><td><span class="pill-status pill-bad">Alerta Inactividad (Trust 32%)</span></td></tr>
+                <tr><td><strong>Andrés Morales</strong></td><td>Presencial (Hikvision)</td><td>09:00 - 18:00</td><td>8.0h</td><td>2.0h</td><td>0.5h</td><td><span class="pill-status pill-ok">Validado Nocturno</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="demo-export-feedback" style="display:none; margin-top:14px; padding:12px; border-radius:10px; background:#ecfdf5; color:#047857; font-size:0.86rem; font-weight:600;"></p>
+        </div>
+      </section>
+      <section class="demo-panel" id="demo-panel-biometric">
+        <div class="demo-card">
+          <div class="demo-card-head">
+            <div><h2 style="font-size:1.1rem; color:var(--text-title);">Limpieza de Archivo Crudo ZKTeco / Hikvision</h2><p style="font-size:0.84rem; color:var(--text-muted);">Observa cómo el motor elimina automáticamente marcaciones dobles y detecta retardos.</p></div>
+            <button id="demo-btn-run-debounce" class="btn-primary" style="padding:10px 18px; min-height:40px; font-size:0.85rem;">Ejecutar Limpieza Automática</button>
+          </div>
+          <div class="demo-table-scroll">
+            <table class="demo-table">
+              <thead><tr><th>PIN Reloj</th><th>Empleado</th><th>Fecha y Hora</th><th>Evento</th><th>Estado del Motor</th></tr></thead>
+              <tbody id="demo-biometric-tbody">
+                <tr><td>1001</td><td>Carlos Mendoza</td><td>2026-10-14 07:55:12</td><td>Entrada</td><td><span class="pill-status pill-ok">Válida</span></td></tr>
+                <tr data-duplicate="true"><td>1001</td><td>Carlos Mendoza</td><td>2026-10-14 07:56:01</td><td>Entrada</td><td><span class="pill-status pill-warn">Pendiente Debounce (49s dif.)</span></td></tr>
+                <tr><td>1002</td><td>Santiago Torres</td><td>2026-10-14 07:35:10</td><td>Entrada (Turno 07:00)</td><td><span class="pill-status pill-warn">Retardo +35 min (&gt;10m gracia)</span></td></tr>
+                <tr><td>1005</td><td>Andrés Morales</td><td>2026-10-14 21:30:00</td><td>Salida Turno</td><td><span class="pill-status pill-ok">Calculado +0.5h Extra Nocturna</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="demo-panel" id="demo-panel-telework">
+        <div class="demo-telework-grid">
+          <div class="demo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div><h3 style="font-size:1rem; color:var(--text-title);">Carlos Mendoza</h3><span style="font-size:0.8rem; color:var(--text-muted);">LAPTOP-OP-101 • 2.0h extra reclamadas</span></div>
+              <span class="pill-status pill-ok">Trust 94%</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Actividad real en periféricos: <strong>112 min de 120 min</strong> en Excel y SAP ERP.</p>
+            <div class="trust-meter"><div class="trust-fill" style="width:94%; background:#10b981;"></div></div>
+            <p style="margin-top:14px; font-size:0.82rem; color:#047857; font-weight:600;">Dictamen: Aprobación Automática (cero keylogging, solo actividad agregada).</p>
+          </div>
+          <div class="demo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div><h3 style="font-size:1rem; color:var(--text-title);">Laura Méndez</h3><span style="font-size:0.8rem; color:var(--text-muted);">MACBOOK-TECH-103 • 2.5h extra reclamadas</span></div>
+              <span class="pill-status pill-bad">Trust 32%</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Inactividad detectada: <strong>70 min sin mouse/teclado</strong> y 30 min en streaming.</p>
+            <div class="trust-meter"><div class="trust-fill" style="width:32%; background:#ef4444;"></div></div>
+            <p style="margin-top:14px; font-size:0.82rem; color:#be123c; font-weight:600;">Dictamen: Bloqueado para aprobación manual • Requiere justificación de jefatura.</p>
+          </div>
+        </div>
+      </section>
+      <div class="demo-card" style="margin-top:28px; background:linear-gradient(135deg, #0f172a 0%, #312e81 100%); color:#ffffff; border:none;">
+        <div class="demo-card-head" style="margin-bottom:0;">
+          <div><h2 style="font-size:1.2rem; color:#ffffff; margin-bottom:4px;">¿Quieres probar ChronoWork con los archivos reales de tu empresa?</h2><p style="font-size:0.88rem; color:#cbd5e1; margin:0;">Agenda una sesión de 30 minutos y liquidamos una muestra de tu reloj biométrico en vivo.</p></div>
+          <a href="index.html" class="btn-primary" style="background:#ffffff; color:#4f46e5; box-shadow:none;">Agendar Demostración Personalizada</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" style="padding:28px 0;">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <div class="footer-legal-copy">
+          <p>&copy; 2026 ChronoWork Technologies Inc. Todos los derechos reservados.</p>
+          <p class="designed-by">Diseñado y Desarrollado por <strong>Vektra Automation</strong>. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="demo.js"></script>
+</body>
+</html>
