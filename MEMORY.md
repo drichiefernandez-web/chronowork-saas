@@ -2,25 +2,23 @@
 Memoria viva del proyecto entre sesiones (máximo ~50 líneas).
 
 ## Estado actual
-- Repositorio remoto sincronizado y versionado en GitHub: https://github.com/drichiefernandez-web/chronowork-saas (rama `main`).
-- Despliegue en producción 100% activo y verificado en Vercel: https://chronowork-saas.vercel.app
-- Landing Page comercial B2B servida en la raíz `/` con diseño adaptativo móvil Dabang Soft SaaS.
-- Dashboard funcional de liquidación y auditoría servido en `/app` con navegación bidireccional.
-- Menú drawer móvil 100% funcional: despliega navegación completa, botones y animación a "X" con fijación de scroll.
-- Header móvil optimizado: botón CTA compacto ("Agendar") con espaciado de 12px respecto al menú hamburguesa.
-- Pie de página (footer) actualizado con atribución a Vektra Automation.
-- 22 pruebas unitarias en verde con `node --test`.
+- **Arquitectura separada en 2 entornos independientes (Spec 005):**
+  - `landing/` (Cloudflare Pages): Página de ventas B2B (`index.html`), demo comercial simulada ligera (`demo.html`, `demo.js`), calculadora ROI y captura de leads (`landing.js`), sin enlaces al producto operativo.
+  - `app/` (Vercel — `chronowork-saas.vercel.app`): Producto SaaS independiente con Auth Gate, modo prueba interna local y adaptador nativo `fetch` para **Supabase Free** (`config.js`, `supabase-client.js`, `app.js`).
+- **Lógica pura probada:** `src/engine/` (`attendance.js`, `telework.js`, `roi-calculator.js`, `lead-dispatcher.js`, `supabase-adapter.js`) con 28 pruebas unitarias en verde via `node --test`.
+- **Repositorio GitHub:** `drichiefernandez-web/chronowork-saas` (rama `main`).
 
 ## Decisiones (y por qué)
-- **Eliminación de llave redundante en `web/landing.js`**: Resolvió el fallo de parseo sintáctico que impedía el registro de listeners en el cliente.
-- **Inicialización Resiliente (`readyState`)**: Verifica si el DOM ya está listo antes de registrar `DOMContentLoaded`, asegurando ejecución inmediata del menú móvil, calculadora de ROI y acordeones FAQ.
-- **`pointer-events: none` en SVG del menú**: Asegura que el evento click siempre registre el elemento `<button>` padre sin delegaciones fallidas en navegadores móviles.
-- **`z-index: 999` en Drawer y bloqueo de scroll en `<body>`**: Mantiene el menú por encima del contenido y previene desalineaciones de desplazamiento.
+- **Aislamiento físico `landing/` vs `app/`**: Permite desplegar la página de ventas gratis con ancho de banda ilimitado en Cloudflare Pages y operar el producto en Vercel conectado a Supabase Free sin exponer datos ni rutas productivas.
+- **Cliente Supabase Free sin bundler (`fetch` + `localStorage`)**: Respeta la Constitución (HTML/CSS/JS nativos sin dependencias pesadas) y permite probar inmediatamente en Modo Prueba Local mientras se configuran `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
+- **Demo Comercial Ligera (`landing/demo.html`)**: Satisface el flujo de ventas con simulación visual segura sin requerir autenticación ni BD operativa.
 
 ## Aprendizajes y errores a evitar
-- Siempre validar la sintaxis de archivos JS puros con `vm.Script` antes de desplegar en producción.
+- En Vercel con `rootDirectory: "app"`, todo script del navegador (`config.js`, `supabase-client.js`, `app.js`) debe residir dentro de `app/`.
+- Nunca usar `toISOString()` para fechas de jornada o marcaciones locales (`America/Bogota`); usar `formatLocalDateStr()`.
 
 ## Próximos pasos
-- [x] Corrección de despliegue del menú drawer móvil en producción.
-- [ ] Exportador nativo de planos para Siigo Nube y nómina electrónica desde el Dashboard.
-- [ ] Fase 2: Configurar cliente ligero en Tauri v2 / Rust con buffer local SQLite.
+- [x] Separación física de `landing/` (Cloudflare Pages) y `app/` (Vercel + Supabase Free).
+- [ ] Ingresar credenciales de Supabase Free (`URL` + `Anon Key`) y probar registro/login real.
+- [ ] Conectar repo `landing/` en Cloudflare Pages para obtener URL `.pages.dev`.
+- [ ] Fase 2: Agente Workstation nativo en Tauri v2 / Rust con SQLite local.
